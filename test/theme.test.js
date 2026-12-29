@@ -75,7 +75,7 @@ check('and as ink',
   contrastRatio(rgb(nearlyBlack.brandInk), page) >= 4.5,
   contrastRatio(rgb(nearlyBlack.brandInk), page).toFixed(2));
 
-// A client's color has to still look like theirs once adjusted.
+// A color has to still look like the one that was picked once adjusted.
 const hue = (hex) => {
   const [r, g, b] = rgb(hex);
   const max = Math.max(r, g, b);
@@ -106,8 +106,7 @@ for (const hex of ['#2f4a86', '#2563eb', '#ffd93b', '#0b1f3f', '#d3202a', '#0000
 // tokens.css writes the default accent out, for the moment before this module runs.
 check('the default brand is untouched on light', brandFor('light', '#2f4a86').brandInk === '#2f4a86');
 
-// Ink on the fill. A yellow brand takes black writing, which is the bug light
-// mode has always had on a primary button.
+// Ink on the fill. A yellow brand takes black writing, in light mode as well.
 check('dark ink on a yellow brand', brandFor('light', '#f5d90a').ink === '#111111');
 check('a pale brand is darkened so it can still be read on white',
   contrastRatio(rgb(brandFor('light', '#fdfdf0').brandInk), rgb('#ffffff')) >= 4.5);

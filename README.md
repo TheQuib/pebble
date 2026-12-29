@@ -6,11 +6,11 @@ A shared look for web apps: colors, text, corners and base styles in plain CSS, 
 
 ## Use it as a reference
 
-This is how desk uses it. The app keeps its own styles and follows the rules here.
+The app keeps its own styles and follows the rules here.
 
 1. Check this repo out beside the app.
 2. Copy what the app needs: `tokens.css` first, then any parts of `pebble.css`, and `theme.js` if the accent color can change. Note the version at the top of each copy.
-3. Add this to the app's `CLAUDE.md`:
+3. If coding agents work on the app, add this to their instructions, such as `AGENTS.md` or `CLAUDE.md`:
 
 ```md
 ## Look: Pebble
@@ -61,7 +61,7 @@ To avoid a flash of the wrong theme, put this in the page's `<head>`, with the s
 </script>
 ```
 
-Then point the app's `CLAUDE.md` at the installed rules:
+Then point the app's agent instructions at the installed rules:
 
 ```md
 ## Look

@@ -38,7 +38,7 @@ Status is colored text, not a pill. A page of pills looks like everything matter
 | --- | --- | --- |
 | `.status` | Nothing to do | Waiting, On hold, Normal, Low |
 | `.status.info` | Under way | Open, In progress |
-| `.status.ok` | Done | Resolved, Sent |
+| `.status.ok` | Done | Finished, Sent |
 | `.status.warn` | Needs attention soon | High, Due today |
 | `.status.error` | Needs attention now | Urgent, Overdue, Failed |
 
@@ -70,7 +70,7 @@ Corners grow with the thing they're on: `--radius-s` for code, `--radius` for co
 
 ## Pages
 
-- The page's name, then the content. No subtitle, unless it stops people making a mistake, such as "Only staff can see these."
+- The page's name, then the content. No subtitle, unless it stops people making a mistake, such as "Only you can see these."
 - Use a card where content needs an edge: a table, a group of settings, a form. Don't put a card in a card.
 - A group's name goes above its card (`.section-head`), not inside it.
 - In a list of things to open, each one can be its own card.

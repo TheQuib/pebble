@@ -15,7 +15,7 @@
   --on-brand: #ffffff;
   --brand-line: #2f4a86;
   --brand-ink: #2f4a86;
-  /* A large area lightly in the accent, such as the reader's own message. */
+  /* A large area lightly in the accent. */
   --brand-tint: color-mix(in srgb, var(--brand) 12%, var(--surface));
   --bg: #f3f3f2;
   --surface: #ffffff;

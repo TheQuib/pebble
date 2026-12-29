@@ -1,7 +1,7 @@
 // Light, dark and the accent color.
 //
 // The theme itself is the values in tokens.css. The accent is the one thing a
-// theme can't restate, because each app or client sets its own, so it is
+// theme can't restate, because each app sets its own, so it is
 // adjusted to stay readable: see brandFor().
 //
 // Plain JavaScript, so an app can install this straight from git with nothing
