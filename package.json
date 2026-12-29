@@ -2,7 +2,7 @@
   "name": "pebble",
   "version": "0.1.0",
   "private": true,
-  "description": "Pebble: the shared look of my apps. Plain CSS, an accent color helper, and the rules.",
+  "description": "Pebble: a shared look for web apps. Plain CSS, an accent color helper, and the rules.",
   "license": "UNLICENSED",
   "type": "module",
   "exports": {

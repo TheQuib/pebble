@@ -1,6 +1,6 @@
 # Pebble
 
-The shared look of my apps: colors, text, corners and base styles in plain CSS, a helper that keeps any accent color readable, and [the rules](DESIGN.md). It works with any framework.
+A shared look for web apps: colors, text, corners and base styles in plain CSS, a helper that keeps any accent color readable, and [the rules](DESIGN.md). It works with any framework.
 
 `npm install`, then `npm run sample` to see every part at http://localhost:5180.
 
