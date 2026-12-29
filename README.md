@@ -26,7 +26,7 @@ Copies don't update themselves. When a shared part changes in an app, change it 
 Worth it once two apps keep needing the same change. Install a fixed version:
 
 ```bash
-npm install github:TheQuib/pebble#v0.1.0
+npm install github:TheQuib/pebble#v0.1.1
 ```
 
 The repo is private, so anything that builds the app, such as GitHub Actions or a host, needs read access to it.
