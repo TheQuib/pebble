@@ -4,9 +4,26 @@ The shared look of my apps: colors, text, corners and base styles in plain CSS, 
 
 `npm install`, then `npm run sample` to see every part at http://localhost:5180.
 
-## Use it in an app
+## Use it as a reference
 
-Install a fixed version:
+This is how desk uses it. The app keeps its own styles and follows the rules here.
+
+1. Check this repo out beside the app.
+2. Copy what the app needs: `tokens.css` first, then any parts of `pebble.css`, and `theme.js` if the accent color can change. Note the version at the top of each copy.
+3. Add this to the app's `CLAUDE.md`:
+
+```md
+## Look: Pebble
+The rules for this app's look are in `DESIGN.md` in the `TheQuib/pebble` repository, usually checked out at `../pebble`. Read it before changing how anything looks.
+
+The app has its own copy of the styles. When you change something Pebble also has, say in the pull request that Pebble needs the same change.
+```
+
+Copies don't update themselves. When a shared part changes in an app, change it here too, and the other way around.
+
+## Install it as a package
+
+Worth it once two apps keep needing the same change. Install a fixed version:
 
 ```bash
 npm install github:TheQuib/pebble#v0.1.0
@@ -44,7 +61,7 @@ To avoid a flash of the wrong theme, put this in the page's `<head>`, with the s
 </script>
 ```
 
-Then point the app's `CLAUDE.md` at the rules:
+Then point the app's `CLAUDE.md` at the installed rules:
 
 ```md
 ## Look
