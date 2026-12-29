@@ -1,0 +1,3 @@
+/* Instrument Sans, served by the app itself. Import it once, before pebble.css. */
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource-variable/instrument-sans/wght-italic.css";

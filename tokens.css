@@ -1,0 +1,148 @@
+/* Pebble's values. Everything that has a color, a corner, a text size or a
+   speed takes it from here.
+
+   .theme-light and .theme-dark put one theme on a single element, whichever
+   theme the page is in, for a preview that shows both. */
+
+:root, .theme-light {
+  color-scheme: light;
+  --brand: #2f4a86;
+  /* The accent's other jobs, worked out by brandFor() in theme.js for whatever
+     color an app sets. --on-brand is the ink that goes on an accent fill.
+     --brand-line is the accent as an outline, a switch or the edge of a fill,
+     which has to stand out from the page even when the accent is yellow.
+     --brand-ink is the accent as text. */
+  --on-brand: #ffffff;
+  --brand-line: #2f4a86;
+  --brand-ink: #2f4a86;
+  /* A large area lightly in the accent, such as the reader's own message. */
+  --brand-tint: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  --bg: #f3f3f2;
+  --surface: #ffffff;
+  --border: #dcdcd9;
+  /* The edge of something to type in or press. */
+  --border-control: #8b8b87;
+  --text: #1a1b1b;
+  --muted: #5e605f;
+  /* Under way. Not the accent, which can be the same red as --danger. */
+  --info: #2f4a86;
+  --info-bg: #e6eaf4;
+  --danger: #a8281c;
+  --danger-bg: #fbeae7;
+  --ok: #2b6647;
+  --ok-bg: #e6f1ea;
+  --warn: #875000;
+  --warn-bg: #faf0dc;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --scrim: rgba(0, 0, 0, 0.45);
+}
+
+/* The same in both themes. */
+:root {
+  --font: "Instrument Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Text sizes, by job. */
+  --type-count: 11px;    /* a number on an icon */
+  --type-small: 12px;    /* a field's hint, fine print */
+  --type-label: 13px;    /* labels, column headings, hints, chips */
+  --type-row: 14px;      /* tables, settings, tabs, notices */
+  --type-body: 15px;     /* everything else, and the names of groups */
+  --type-lead: 16px;     /* a dialog's title, and fields on a touch screen */
+  --type-heading: 18px;  /* a heading inside a page */
+  --type-title: 21px;    /* the page's name */
+  --type-display: clamp(32px, 4.4vw, 48px); /* the sign-in page's name */
+
+  /* Corners grow with the thing they are on. */
+  --radius-s: 6px;       /* code and other small print */
+  --radius: 10px;        /* controls */
+  --radius-m: 14px;      /* menus */
+  --radius-l: 18px;      /* cards and dialogs */
+  --radius-xl: 28px;     /* the sign-in panel */
+  --radius-full: 999px;  /* switches, chips and counts */
+
+  /* Three speeds and one curve. */
+  --t-fast: 120ms;       /* hover and press */
+  --t: 200ms;            /* most things */
+  --t-move: 280ms;       /* anything that travels across the screen */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* How long a load may take before it says it is loading. */
+  --loading-delay: 200ms;
+
+  /* Behind a logo, which is drawn for a white page. */
+  --logo-tile: #ffffff;
+
+  /* The height of a bar fixed to the bottom of a phone, if the app has one.
+     The save bar sits above it. */
+  --bottom-bar: 0px;
+}
+
+@media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  :root { --type-display: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t: 0ms; --t-move: 0ms; --loading-delay: 0ms; }
+}
+
+/* Dark. Chosen against the dark ground rather than inverted from the light
+   values.
+
+   Written twice: the media query is for anyone who has not chosen, and the
+   attribute for anyone who has. :not([data-theme="light"]) lets a chosen Light
+   win on a dark device. test/css.test.js checks the two match. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --brand: #4a68ad;
+    --on-brand: #ffffff;
+    --brand-line: #4a68ad;
+    --brand-ink: #a4b8ea;
+    --brand-tint: color-mix(in srgb, var(--brand) 24%, var(--surface));
+    --bg: #131414;
+    --surface: #1b1c1c;
+    --border: #313332;
+    --border-control: #717472;
+    --text: #ebebe9;
+    --muted: #a3a5a3;
+    --info: #a4b8ea;
+    --info-bg: #262e42;
+    --danger: #f28b7d;
+    --danger-bg: #3a1f1b;
+    --ok: #86c9a2;
+    --ok-bg: #1b3024;
+    --warn: #e5b05c;
+    --warn-bg: #332813;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+    --scrim: rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"], .theme-dark {
+  color-scheme: dark;
+  --brand: #4a68ad;
+  --on-brand: #ffffff;
+  --brand-line: #4a68ad;
+  --brand-ink: #a4b8ea;
+  --brand-tint: color-mix(in srgb, var(--brand) 24%, var(--surface));
+  --bg: #131414;
+  --surface: #1b1c1c;
+  --border: #313332;
+  --border-control: #717472;
+  --text: #ebebe9;
+  --muted: #a3a5a3;
+  --info: #a4b8ea;
+  --info-bg: #262e42;
+  --danger: #f28b7d;
+  --danger-bg: #3a1f1b;
+  --ok: #86c9a2;
+  --ok-bg: #1b3024;
+  --warn: #e5b05c;
+  --warn-bg: #332813;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(0, 0, 0, 0.6);
+}
