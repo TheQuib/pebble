@@ -372,9 +372,54 @@ table.data .nowrap { white-space: nowrap; }
 .alert.warn { background: var(--warn-bg); color: var(--warn); }
 .alert.info { background: var(--info-bg); color: var(--info); }
 
-.empty, .loading { padding: 40px 20px; text-align: center; color: var(--muted); }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+
+/* --- loading -------------------------------------------------------------- */
+
 /* Only for a load slow enough to notice. It takes its room straight away. */
-.loading { animation: fade-in var(--t) var(--ease) var(--loading-delay) both; }
+.loading, .bones { animation: fade-in var(--t) var(--ease) var(--loading-delay) both; }
+
+/* A spinner and its words. .line is the small one, inside a card. */
+.loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 40px 20px; color: var(--muted); }
+.loading.line { justify-content: flex-start; gap: 8px; padding: 0; font-size: var(--type-label); }
+.spinner {
+  flex: none; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--border); border-top-color: var(--muted);
+  animation: spin 800ms linear infinite;
+}
+
+/* Stand-ins laid out like what is coming, in .bones. Each .bone is a line of
+   text: set its width, and --at to its row, so they dim from the top down. */
+.bone {
+  display: block; max-width: 100%; height: 10px; border-radius: 5px;
+  background: color-mix(in srgb, var(--text) 13%, transparent);
+  animation: bone 1.5s ease-in-out calc(var(--at, 0) * 110ms) infinite;
+}
+.bone-row { display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 10px 16px; }
+.bone-row + .bone-row { border-top: 1px solid var(--border); }
+.bone-row > span:first-child { flex: 1; min-width: 0; display: grid; gap: 9px; }
+
+/* The app starting: its icon, with a bar that shows if it takes a while. An app
+   writes these into its page, since this file may not have loaded yet. --since
+   is how long the bar it replaces had been moving, below zero. */
+.splash {
+  position: fixed; inset: 0; background: var(--bg);
+  display: grid; place-content: center; justify-items: center; gap: 28px;
+}
+.splash > :is(img, svg) { width: 72px; height: 72px; border-radius: var(--radius-l); }
+.splash-bar {
+  width: 96px; height: 4px; border-radius: 2px; overflow: hidden;
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  animation: fade-in 200ms ease-out calc(400ms + var(--since, 0ms)) both;
+}
+.splash-bar i {
+  display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--muted);
+  animation: splash-slide 1.3s cubic-bezier(0.45, 0, 0.55, 1) var(--since, 0ms) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .bone, .splash-bar, .splash-bar i { animation: none; }
+  .splash-bar i { margin: 0 auto; }
+}
 
 /* --- people --------------------------------------------------------------- */
 
@@ -616,6 +661,9 @@ table.data .nowrap { white-space: nowrap; }
 /* Only for what changes place. The speeds are zero for anyone whose device asks
    for less motion. */
 @keyframes fade-in { from { opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bone { 50% { opacity: 0.4; } }
+@keyframes splash-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @keyframes menu-in { from { opacity: 0; transform: scale(0.96); } }
 @keyframes menu-out { to { opacity: 0; transform: scale(0.98); } }
 @keyframes unfold { from { grid-template-rows: 0fr; } }

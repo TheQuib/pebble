@@ -42,8 +42,8 @@ test('pebble.css writes no text size', () => {
 });
 
 test('the styles use only values tokens.css has', () => {
-  // Set by the app: the first two while a sheet or a page is dragged.
-  const known = new Set(['--sheet-shade', '--swipe', '--pick-name', ...[...tokens.matchAll(/(--[\w-]+):/g)].map((m) => m[1])]);
+  // Set by the app: the first two while a sheet or a page is dragged, the last two on loaders.
+  const known = new Set(['--sheet-shade', '--swipe', '--pick-name', '--at', '--since', ...[...tokens.matchAll(/(--[\w-]+):/g)].map((m) => m[1])]);
   const used = new Set([...Object.values(sheets).join('').matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
   assert.deepEqual([...used].filter((name) => !known.has(name)), []);
 });

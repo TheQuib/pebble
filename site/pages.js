@@ -21,6 +21,11 @@ const dialog = `<button aria-haspopup="dialog" aria-controls="edit">Edit person<
   </div>
 </dialog>`;
 
+const splash = `<div class="splash" role="status" aria-label="Loading">
+  <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="var(--brand)"/><ellipse cx="36" cy="36" rx="19" ry="14" fill="var(--on-brand)"/></svg>
+  <span class="splash-bar"><i></i></span>
+</div>`;
+
 const ARROW = '<svg class="pick-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
 
@@ -346,6 +351,29 @@ ${h2('On a phone')}
 ${frame('list', 'A list on a phone', { phone: true, height: 460 })}`,
       },
       {
+        path: 'components/loading/', title: 'Loading',
+        frames: { splash: { title: 'An app starting', html: splash } },
+        body: ({ rules, h2, example, compare, frame }) => `${example(`<div class="card">
+  <div class="bones" role="status" aria-label="Loading people">
+${[[46, 68], [34, 58], [54, 44]].map(([a, b], i) => `    <div class="bone-row">
+      <span>
+        <span class="bone" style="width:${a}%;--at:${i}"></span>
+        <span class="bone" style="width:${b}%;--at:${i}"></span>
+      </span>
+      <span class="bone" style="width:56px;--at:${i}"></span>
+    </div>`).join('\n')}
+  </div>
+</div>`, { plain: true })}
+${rules('Loading')}
+${compare([`<table class="data"><thead><tr><th>Name</th><th>Role</th></tr></thead><tbody class="bones">${[0, 1].map((i) => `<tr><td><span class="bone" style="width:${70 - i * 20}%;--at:${i}"></span></td><td><span class="bone" style="width:60%;--at:${i}"></span></td></tr>`).join('')}</tbody></table>`, 'Show a table’s headings from the start.'],
+          ['<div class="loading"><span class="spinner"></span>Loading…</div>', 'Leave the page empty when its shape is known.'])}
+${h2('A spinner')}
+${example(`<div class="loading" role="status"><span class="spinner"></span>Loading preview…</div>
+<div class="loading line" role="status"><span class="spinner"></span>Loading email…</div>`)}
+${h2('The app')}
+${frame('splash', 'An app starting', { phone: true, height: 360 })}`,
+      },
+      {
         path: 'components/menus/', title: 'Menus',
         body: ({ rules, example }) => `${example(`<div class="menu-spot">
   <button aria-haspopup="menu" aria-expanded="false">More actions</button>
@@ -366,9 +394,7 @@ ${rules('Menus')}`,
 <div class="alert error" role="alert">The email could not be sent. Check the address and try again.</div>`)}
 ${rules('Messages')}
 ${h2('Nothing to show')}
-${example('<div class="empty">Nothing here yet</div>')}
-${h2('Loading')}
-${example('<div class="loading" role="status">Loading…</div>')}`,
+${example('<div class="empty">Nothing here yet</div>')}`,
       },
       {
         path: 'components/people/', title: 'People',

@@ -138,6 +138,28 @@ The styles don't do the rest. When building one:
 - Focus a page that's still sliding in with `preventScroll`, or the browser scrolls to it and the slide is lost.
 - An iPhone has its own swipe back from the left edge, which leaves the page. Hold it off by canceling `touchstart` there, and pass on a tap.
 
+## Loading
+
+Three kinds, by what is on its way:
+
+- **The app** (`.splash`): its icon, still, on an empty page. A bar moves under it once it has taken 0.4 seconds.
+- **Something whose shape is known** (`.bones`): gray stand-ins laid out like it, such as a list, a table or a page of settings. What is already known is there from the start: the title, the tabs, a table's headings.
+- **Anything else** (`.loading`): a spinner and what is loading, "Loading preview…". Inside a card, use the small one (`.line`).
+
+And for all of them:
+
+- They show only when a load is slow enough to notice.
+- One at a time in a place. Don't put a spinner over stand-ins.
+- A button that is working says so in its own words, "Saving…", and is disabled.
+- When a list is loaded again, keep showing the old one until the new one is there.
+- Say what is loading to screen readers too: `role="status"`, with a label where there are no words.
+- With less motion, they stay still.
+
+When building the app's:
+
+- Write its styles into the page itself, so it shows before any file has loaded.
+- If a script draws it again, carry the bar on from where it was, with `--since`. Take the time from `performance.now()` and the animation's `startTime`: its `currentTime` stands still while scripts run.
+
 ## Messages
 
 - Use `.alert` for what someone needs to know now, at the top of what it's about: `.ok`, `.info`, `.warn` or `.error`.
@@ -163,9 +185,9 @@ Initials are on gray, with the picture over them. Don't give people colors: they
 ## Motion
 
 - Only what changes place moves: a menu from its button, a sheet, the save bar, something opening from its row, a page pushing another aside. Pages, lists and tables are just there.
-- Nothing takes longer than `--t-move`, and nothing moves while someone types.
+- Apart from loaders, nothing takes longer than `--t-move`, and nothing moves while someone types.
 - Use the speed tokens. They're zero for anyone whose device asks for less motion.
-- "Loading…" shows only when a load is slow enough to notice.
+- Only a loader keeps moving, and only while something loads.
 
 ## Signing in
 
