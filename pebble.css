@@ -324,6 +324,89 @@ button.chip[aria-pressed="true"] {
 .views button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--text); }
 .views .count { font-weight: 400; }
 
+/* --- carousel and vertical tabs -------------------------------------------- */
+
+/* Cards in a row to swipe, with the next one showing at the side. Set --edge to the
+   page's side padding, and the row reaches the edges of the screen. */
+.carousel, .vtabs {
+  display: flex; gap: 12px; margin-inline: calc(var(--edge, 0px) * -1); padding-inline: var(--edge, 0px);
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge, 0px);
+}
+:is(.carousel, .vtabs)::-webkit-scrollbar { display: none; }
+.carousel:focus-visible { outline: 2px solid var(--brand-line); outline-offset: -2px; border-radius: var(--radius-l); }
+.carousel-card, .vtabs details {
+  flex: 0 0 min(86%, 400px); display: flex; flex-direction: column; min-width: 0; overflow: clip; scroll-snap-align: start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-l);
+}
+:is(.carousel-card, .vtabs) :is(h2, h3) { margin: 0; font-size: var(--type-heading); font-weight: 600; line-height: 1.3; }
+.carousel-text { padding: 18px 18px 0; }
+.carousel-text > p { margin: 6px 0 0; }
+/* What the card is about, on the accent. As tall as the tallest card leaves it. */
+.carousel-panel, .vtabs-panel {
+  flex: 1; display: grid; align-items: center; margin-top: 18px; padding: 18px; background: var(--brand-tint);
+}
+:is(.carousel-panel, .vtabs-panel) > * { min-width: 0; margin: 0; }
+
+/* One dot for each card. Each is a button with the card's name. */
+.carousel-dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.carousel-dots button { width: 40px; height: 44px; padding: 0; border: 0; background: none; }
+.carousel-dots button::before {
+  content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--border-control);
+  transition: width var(--t-move) var(--ease), background-color var(--t-move) var(--ease);
+}
+.carousel-dots button[aria-current]::before { width: 24px; background: var(--brand-line); }
+
+/* Names in a list, and what the open one is about beside them. Each is a <details>.
+   On a phone all are open and they are a carousel, from the styles above. */
+.vtabs summary { padding: 18px 18px 0; list-style: none; }
+.vtabs summary::-webkit-details-marker { display: none; }
+.vtabs details > p { margin: 6px 18px 0; }
+.vtabs details::details-content { flex: 1; display: flex; flex-direction: column; }
+
+@media (min-width: 768px) {
+  .vtabs + .carousel-dots { display: none; }
+  /* --tall is how tall the list is with its longest one open, so nothing under it moves. */
+  .vtabs { display: block; position: relative; min-height: var(--tall, 0px); margin: 0; padding: 0; overflow: visible; }
+  .vtabs details {
+    display: block; width: calc((100% - 48px) * 5 / 12); padding: 8px 0 8px 18px; overflow: visible;
+    background: none; border: 0; border-left: 3px solid var(--border); border-radius: 0;
+    transition: border-color var(--t) var(--ease);
+  }
+  .vtabs details[open] { border-color: var(--brand-line); }
+  .vtabs summary { display: flex; align-items: center; min-height: 44px; padding: 0; color: var(--muted); cursor: pointer; transition: color var(--t-move) var(--ease); }
+  .vtabs :is([open] > summary, summary:hover) { color: var(--text); }
+  .vtabs summary:focus-visible { outline: 2px solid var(--brand-line); outline-offset: 2px; border-radius: var(--radius-s); }
+  .vtabs details > p { margin: 0 0 8px; }
+  .vtabs::before, .vtabs-panel { position: absolute; inset: 0 0 0 calc((100% - 48px) * 5 / 12 + 48px); border-radius: var(--radius-l); }
+  /* Behind every panel, so it stays put while one fades into the next. */
+  .vtabs::before { content: ""; background: var(--brand-tint); }
+  .vtabs-panel { margin: 0; padding: 28px; background: none; }
+
+  /* The words unfold. A browser that can't do that still brings the panel in. */
+  .vtabs { interpolate-size: allow-keywords; }
+  .vtabs details::details-content {
+    display: block; block-size: 0; overflow: clip; opacity: 0;
+    transition: block-size var(--t-move) var(--ease), opacity var(--t-move) var(--ease), content-visibility var(--t-move) allow-discrete;
+  }
+  .vtabs details[open]::details-content { block-size: auto; opacity: 1; }
+  .vtabs [open] .vtabs-panel > * { animation: vtabs-in var(--t-move) var(--ease) both; }
+}
+@keyframes vtabs-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+
+/* On a timer: the line fills, and when vtabs-fill ends the app opens the next one.
+   It waits while the list is pointed at or in use, and with .away, off screen. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .vtabs.playing [open] {
+    border-color: transparent; transition: none;
+    background: linear-gradient(var(--brand-line) 0 0), linear-gradient(var(--border) 0 0);
+    background-position: 0 0; background-repeat: no-repeat; background-origin: border-box; background-clip: border-box;
+    background-size: 3px 100%; animation: vtabs-fill 8s linear both;
+  }
+  .vtabs.playing:is(:hover, :focus-within, .away) [open] { animation-play-state: paused; }
+}
+@keyframes vtabs-fill { from { background-size: 3px 0, 3px 100%; } to { background-size: 3px 100%, 3px 100%; } }
+
 /* --- tables --------------------------------------------------------------- */
 
 table.data { width: 100%; border-collapse: collapse; font-size: var(--type-row); }

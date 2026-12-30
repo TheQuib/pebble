@@ -165,6 +165,39 @@ const navigation = `<div class="shell">
   </nav>
 </div>`;
 
+const SHOWN = [
+  ['Due dates', 'Every project has a day it should be done. It turns amber the day it’s due.',
+    `<div class="card"><div class="setting inline"><div class="setting-text"><span class="setting-label">Annual report</span></div><div class="setting-value"><span class="status warn">Due today</span></div></div>
+<div class="setting inline"><div class="setting-text"><span class="setting-label">Website refresh</span></div><div class="setting-value"><span class="status info">In progress</span></div></div></div>`],
+  ['Owners', 'One person looks after each project, so nobody has to ask who has it.',
+    `<div class="card"><div class="setting inline"><div class="setting-text"><span class="setting-label">Photo library</span></div><div class="setting-value"><span class="with-avatar"><span class="avatar" aria-hidden="true">KR</span><span>Kit Rowe</span></span></div></div></div>`],
+  ['Updates by email', 'Hear about a change when it happens, or once a day.',
+    `<div class="card"><div class="card-body"><strong>Sam finished Welcome guide</strong><p>It’s ready for you to look at.</p></div></div>`],
+  ['Archive', 'Finished projects move out of the way by themselves, and you can always bring one back.',
+    `<div class="card"><div class="setting inline"><div class="setting-text"><span class="setting-label">Archive finished projects</span><p class="hint">After 14 days without a change.</p></div><div class="setting-value"><span class="status ok">On</span></div></div></div>`],
+];
+
+const dots = `<div class="carousel-dots">${SHOWN.map(([name], i) => `
+  <button aria-label="${name}"${i ? '' : ' aria-current="true"'}></button>`).join('')}
+</div>`;
+
+const carousel = `<div class="carousel" role="group" aria-label="What it does" tabindex="0">${SHOWN.map(([name, text, sample]) => `
+  <article class="carousel-card">
+    <div class="carousel-text"><h3>${name}</h3><p>${text}</p></div>
+    <div class="carousel-panel">${sample}</div>
+  </article>`).join('')}
+</div>
+${dots}`;
+
+const vtabs = `<div class="vtabs playing" style="--tall:320px">${SHOWN.map(([name, text, sample], i) => `
+  <details name="what-it-does"${i ? '' : ' open'}>
+    <summary><h3>${name}</h3></summary>
+    <p>${text}</p>
+    <div class="vtabs-panel">${sample}</div>
+  </details>`).join('')}
+</div>
+${dots}`;
+
 const signIn = `<main class="auth-page">
   <div class="auth-panel">
     <div class="auth-brand">
@@ -327,6 +360,15 @@ ${example(`<div class="chips" role="group" aria-label="How often">
 ${rules('Cards')}
 ${compare(['<div class="section-head"><div><h2>Backups</h2></div></div><div class="card"><div class="card-body">Every night at 2 AM</div></div>', 'Put the name above the card.'],
           ['<div class="card"><div class="card-body"><strong>Backups</strong><div class="card" style="margin-top:10px"><div class="card-body">Every night at 2 AM</div></div></div></div>', 'Put a card in a card.'])}`,
+      },
+      {
+        path: 'components/carousel/', title: 'Carousel',
+        frames: { carousel: { title: 'A carousel on a phone', html: `<main class="frame-page" style="--edge:16px">${carousel}</main>` } },
+        body: ({ rules, h2, frame, escape }) => `${frame('carousel', 'A carousel on a phone', { phone: true, height: 420 })}
+<p>Swipe it, or press a dot.</p>
+${rules('Carousel')}
+${h2('Code')}
+<div class="prose"><pre class="tall" tabindex="0"><code>${escape(carousel)}</code></pre></div>`,
       },
       {
         path: 'components/dialogs/', title: 'Dialogs',
@@ -524,6 +566,18 @@ ${example(`<div class="views" role="group" aria-label="Views">
 </div>`)}
 ${h2('Which to use')}
 ${rules('Tabs and views')}`,
+      },
+      {
+        path: 'components/vertical-tabs/', title: 'Vertical tabs',
+        frames: { 'vertical-tabs': { title: 'Vertical tabs', html: `<main class="frame-page" style="--edge:16px">${vtabs}</main>` } },
+        body: ({ rules, h2, frame, root, escape }) => `${frame('vertical-tabs', 'Vertical tabs on a timer', { wide: true, height: 360 })}
+<p>They move by themselves until you press one. <a href="${root}frames/vertical-tabs/">Open it as a page</a></p>
+${rules('Vertical tabs')}
+${h2('On a phone')}
+<p>The same page.</p>
+${frame('vertical-tabs', 'Vertical tabs on a phone', { phone: true, height: 420 })}
+${h2('Code')}
+<div class="prose"><pre class="tall" tabindex="0"><code>${escape(vtabs)}</code></pre></div>`,
       },
     ],
   },

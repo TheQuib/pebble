@@ -325,6 +325,62 @@ if (railItems.length) {
   });
 }
 
+// --- a carousel and vertical tabs -----------------------------------------------------
+
+all('.carousel-dots').forEach((row) => {
+  const cards = row.previousElementSibling;
+  const buttons = all('button', row);
+  const at = (i) => cards.children[i].offsetLeft - cards.children[0].offsetLeft;
+  const mark = () => {
+    const far = cards.scrollWidth - cards.clientWidth;
+    // The last card stops at the right edge, before it reaches the left one.
+    const end = cards.scrollLeft > 0 && cards.scrollLeft >= far - 2;
+    const now = end ? buttons.length - 1 : Math.round(cards.scrollLeft / (at(1) || 1));
+    buttons.forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => cards.scrollTo({
+    left: at(i), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+  })));
+  cards.addEventListener('scroll', mark, { passive: true });
+});
+
+all('.vtabs').forEach((list) => {
+  const items = [...list.children];
+  const group = items[0].getAttribute('name');
+  const beside = matchMedia('(min-width: 768px)');
+  const arrange = () => {
+    const open = items.find((d) => d.open) ?? items[0];
+    items.forEach((d) => {
+      const name = d.querySelector('summary');
+      if (beside.matches) {
+        d.open = d === open;
+        d.setAttribute('name', group);
+        name.removeAttribute('tabindex');
+        name.removeAttribute('role');
+      } else {
+        d.removeAttribute('name');
+        d.open = true;
+        name.tabIndex = -1;
+        name.setAttribute('role', 'presentation');
+      }
+    });
+  };
+  arrange();
+  beside.addEventListener('change', arrange);
+  list.addEventListener('click', (e) => {
+    const picked = e.target.closest('summary')?.parentElement;
+    if (!picked) return;
+    if (picked.open) e.preventDefault();
+    if (beside.matches) list.classList.remove('playing');
+  });
+  list.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'vtabs-fill') return;
+    e.target.open = false;
+    items[(items.indexOf(e.target) + 1) % items.length].open = true;
+  });
+  new IntersectionObserver(([seen]) => list.classList.toggle('away', !seen.isIntersecting), { threshold: 0.6 }).observe(list);
+});
+
 // A computer's window, made smaller where there isn't room for it.
 all('.frame.wide').forEach((frame) => {
   const height = Number(frame.height);
