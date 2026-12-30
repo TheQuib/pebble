@@ -9,7 +9,7 @@ A shared look for web apps: colors, text, corners and base styles in plain CSS, 
 For an app built with a bundler, such as Vite:
 
 ```bash
-npm install github:TheQuib/pebble#v0.1.1
+npm install github:TheQuib/pebble#v0.2.0
 ```
 
 Import the styles once, before the app's own:
