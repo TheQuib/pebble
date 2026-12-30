@@ -43,8 +43,9 @@ test('pebble.css writes no text size', () => {
 
 test('the styles use only values tokens.css has', () => {
   // Set by the app: the first two while a sheet or a page is dragged, the next two on loaders,
-  // and the last two on a carousel and vertical tabs.
-  const known = new Set(['--sheet-shade', '--swipe', '--pick-name', '--at', '--since', '--edge', '--tall', ...[...tokens.matchAll(/(--[\w-]+):/g)].map((m) => m[1])]);
+  // then two on a carousel and vertical tabs, and the rest by tabs.js.
+  const known = new Set(['--sheet-shade', '--swipe', '--pick-name', '--at', '--since', '--edge', '--tall',
+    '--way', '--line-from', '--line-size', '--line-tail', '--front', '--lit', '--rest', '--name', ...[...tokens.matchAll(/(--[\w-]+):/g)].map((m) => m[1])]);
   const used = new Set([...Object.values(sheets).join('').matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
   assert.deepEqual([...used].filter((name) => !known.has(name)), []);
 });

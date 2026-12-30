@@ -302,7 +302,7 @@ button.chip[aria-pressed="true"] {
 
 /* Parts of one page. Each is a link, so it can be bookmarked. */
 .tabs {
-  display: flex; gap: 22px; margin: 0 0 16px; border-bottom: 1px solid var(--border);
+  position: relative; display: flex; gap: 22px; margin: 0 0 16px; border-bottom: 1px solid var(--border);
   overflow-x: auto; scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
@@ -313,6 +313,21 @@ button.chip[aria-pressed="true"] {
 .tabs a:hover { color: var(--text); }
 .tabs a[aria-current="page"] { color: var(--brand-ink); border-bottom-color: var(--brand-line); }
 .tabs a:focus-visible { outline: 2px solid var(--brand-line); outline-offset: -2px; border-radius: var(--radius-s); }
+
+/* On its way to another tab, drawn from what animateTabs() in tabs.js sets. The
+   line's trail is behind it, and the color fades into each name just ahead of it. */
+.tabs.moving::after {
+  content: ""; position: absolute; bottom: 0; left: var(--line-from); width: var(--line-size); height: 2px; pointer-events: none;
+  background: linear-gradient(var(--way), transparent, var(--brand-line) var(--line-tail));
+}
+.tabs.moving a {
+  --name: var(--muted);
+  color: transparent; border-bottom-color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(var(--way),
+    color-mix(in srgb, var(--brand-ink) var(--lit), var(--name)) var(--front),
+    color-mix(in srgb, var(--brand-ink) var(--rest), var(--name)) calc(var(--front) + 18px));
+}
+.tabs.moving a:hover { --name: var(--text); }
 
 /* Views of one list: buttons, with how many are in each. */
 .views { display: flex; flex-wrap: wrap; gap: 0 22px; }

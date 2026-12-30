@@ -143,7 +143,7 @@ export function render() {
     }
   }
 
-  for (const file of ['tokens.css', 'pebble.css', 'theme.js', 'site/site.css', 'site/site.js']) {
+  for (const file of ['tokens.css', 'pebble.css', 'theme.js', 'tabs.js', 'site/site.css', 'site/site.js']) {
     out.set(`assets/${file.split('/').pop()}`, read(file));
   }
   out.set('assets/fonts/wght.css', read(`${FONTS}/wght.css`));
