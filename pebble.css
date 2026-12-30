@@ -151,6 +151,7 @@ button, .btn {
 }
 button:hover:not(:disabled), .btn:hover { border-color: var(--muted); }
 button:active:not(:disabled), .btn:active { transform: scale(0.97); }
+button:focus-visible, .btn:focus-visible { outline: 2px solid var(--brand-line); outline-offset: 2px; }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 button.primary, .btn.primary { background: var(--brand); border-color: var(--brand-line); color: var(--on-brand); }
 button.primary:hover:not(:disabled), .btn.primary:hover { filter: brightness(0.93); }
