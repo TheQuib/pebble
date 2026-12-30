@@ -2,7 +2,7 @@
 
 Neutral grays, soft corners, one accent color. The content is what stands out, and color means something when it appears.
 
-The values are in `tokens.css`, the parts in `pebble.css`, and `npm run sample` shows them all. This file is for what the code can't say: which part to use, and when to use none.
+The values are in `tokens.css`, the parts in `pebble.css`, and `npm run site` shows them all. This file is for what the code can't say: which part to use, and when to use none.
 
 ## Rules
 
@@ -58,7 +58,7 @@ One typeface, Instrument Sans. Pick a size by its job:
 | `--type-lead` | 16px | A dialog's title, and fields on a touch screen |
 | `--type-heading` | 18px | A heading inside a page |
 | `--type-title` | 21px | The page's name |
-| `--type-display` | 32–48px, 40px on a phone | The name on the sign-in page |
+| `--type-display` | 32–48px, 40px on a phone | The name on a sign-in or front page |
 
 - Weight and color separate things before size does: 400 for reading, 550 for buttons, 600 for names and headings.
 - No all caps.
@@ -71,6 +71,9 @@ Corners grow with the thing they're on: `--radius-s` for code, `--radius` for co
 ## Pages
 
 - The page's name, then the content. No subtitle, unless it stops people making a mistake, such as "Only you can see these."
+
+## Cards
+
 - Use a card where content needs an edge: a table, a group of settings, a form. Don't put a card in a card.
 - A group's name goes above its card (`.section-head`), not inside it.
 - In a list of things to open, each one can be its own card.
@@ -88,6 +91,22 @@ Corners grow with the thing they're on: `--radius-s` for code, `--radius` for co
 - `.danger` for what removes something. `.link` for a small action in a row.
 - A button says what it does: "Delete form", not "OK".
 - `.icon-btn` only for icons everyone knows, always with an `aria-label`.
+
+## Tabs and views
+
+- `.tabs` are the parts of one page. Each is a link, so it can be bookmarked.
+- `.views` are ways to see one list. Each is a button with how many are in it.
+
+## Menus
+
+- For the actions that don't earn a button of their own. The main action is never in one.
+- What removes something goes last, with `.danger`.
+
+## Messages
+
+- Use `.alert` for what someone needs to know now, at the top of what it's about: `.ok`, `.info`, `.warn` or `.error`.
+- An error says what went wrong and what to do next.
+- An empty list says so in a few words (`.empty`).
 
 ## Dialogs
 

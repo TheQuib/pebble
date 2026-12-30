@@ -28,12 +28,14 @@
   "scripts": {
     "test": "node --test",
     "types": "tsc theme.js --allowJs --checkJs --strict --declaration --emitDeclarationOnly --target es2022 --lib es2022,dom --outDir .",
-    "sample": "node sample/serve.js"
+    "site": "node --watch site/serve.js",
+    "build": "node site/build.js"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0"
   },
   "devDependencies": {
+    "marked": "^18.4.5",
     "typescript": "^5.5.4"
   }
 }

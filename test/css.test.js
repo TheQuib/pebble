@@ -8,6 +8,7 @@ import { brandFor, contrastRatio, DARK_BG, DEFAULT_BRAND, LIGHT_BG, parseHex } f
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const tokens = read('tokens.css');
 const styles = read('pebble.css');
+const sheets = { 'pebble.css': styles, 'site.css': read('site/site.css') };
 
 /** The custom properties in the first block after `selector`. */
 function values(selector) {
@@ -28,8 +29,8 @@ test('dark gives every light value a dark one', () => {
   assert.deepEqual(Object.keys(dark).sort(), Object.keys(light).sort());
 });
 
-test('pebble.css names no color', () => {
-  const found = styles.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(|:\s*(?:white|black)\b|[\s,](?:white|black)(?=[;,)])/gi);
+for (const [file, css] of Object.entries(sheets)) test(`${file} names no color`, () => {
+  const found = css.match(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab)\(|:\s*(?:white|black)\b|[\s,](?:white|black)(?=[;,)])/gi);
   assert.equal(found, null);
 });
 
@@ -40,10 +41,10 @@ test('pebble.css writes no text size', () => {
   assert.deepEqual([...styles.matchAll(/font:\s*([^;}]*\d+px[^;}]*)/g)].map((m) => m[1]), []);
 });
 
-test('pebble.css uses only values tokens.css has', () => {
+test('the styles use only values tokens.css has', () => {
   // Set while a sheet is dragged, by the app.
   const known = new Set(['--sheet-shade', ...[...tokens.matchAll(/(--[\w-]+):/g)].map((m) => m[1])]);
-  const used = new Set([...styles.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
+  const used = new Set([...Object.values(sheets).join('').matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
   assert.deepEqual([...used].filter((name) => !known.has(name)), []);
 });
 

@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "sample", "runtimeExecutable": "npm", "runtimeArgs": ["run", "sample"], "port": 5180 }
+    { "name": "site", "runtimeExecutable": "npm", "runtimeArgs": ["run", "site"], "port": 5180 }
   ]
 }

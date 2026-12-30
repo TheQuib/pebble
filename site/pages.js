@@ -1,0 +1,352 @@
+// The pages, in the order they are listed. The words about when to use a part
+// are in DESIGN.md: a page brings them in with rules(), and adds examples.
+
+const CLOSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+const dialog = `<button aria-haspopup="dialog" aria-controls="edit">Edit person</button>
+
+<dialog class="dialog" id="edit" aria-labelledby="edit-title">
+  <div class="dialog-head">
+    <div class="dialog-title"><h2 id="edit-title">Edit person</h2></div>
+    <button class="dialog-close" aria-label="Close">${CLOSE}</button>
+  </div>
+  <div class="dialog-body">
+    <div class="field"><label for="edit-name">Name</label><input type="text" id="edit-name" value="Ada Park"></div>
+    <div class="field"><label for="edit-role">Role</label><select id="edit-role"><option>Member</option><option>Administrator</option></select></div>
+    <div class="dialog-actions">
+      <button class="danger">Remove</button>
+      <button class="push">Cancel</button>
+      <button class="primary">Save</button>
+    </div>
+  </div>
+</dialog>`;
+
+const row = (name, initials, owner, tone, status, updated) => `
+    <tr>
+      <td><strong>${name}</strong></td>
+      <td data-label="Owner"><span class="with-avatar"><span class="avatar" aria-hidden="true">${initials}</span><span>${owner}</span></span></td>
+      <td data-label="Status"><span class="status${tone && ` ${tone}`}">${status}</span></td>
+      <td class="right nowrap" data-label="Updated">${updated}</td>
+    </tr>`;
+
+const table = `<div class="card">
+<table class="data phone-list">
+  <thead><tr><th>Project</th><th>Owner</th><th>Status</th><th class="right">Updated</th></tr></thead>
+  <tbody>${row('Website refresh', 'AP', 'Ada Park', 'info', 'In progress', '10:42 AM')}${row('Annual report', 'SO', 'Sam Ortiz', 'warn', 'Due today', '9:15 AM')}${row('Photo library', 'KR', 'Kit Rowe', '', 'On hold', 'Dec 22')}${row('Welcome guide', 'JL', 'Jo Lane', 'ok', 'Finished', 'Dec 20')}
+  </tbody>
+</table>
+</div>`;
+
+const signIn = `<main class="auth-page">
+  <div class="auth-panel">
+    <div class="auth-brand">
+      <span class="auth-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36"><ellipse cx="12" cy="12" rx="10" ry="7.5" fill="var(--brand-line)"/></svg></span>
+      <div><h1>Your app</h1><p>Sign in to continue.</p></div>
+    </div>
+    <div class="auth-form">
+      <form>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="off"></div>
+        <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="off"></div>
+        <button class="primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+</main>`;
+
+const ACCENTS = [['Navy', '#2f4a86'], ['Yellow', '#f5d90a'], ['Green', '#1f7a4d'], ['Red', '#c0392b'], ['Black', '#111111'], ['Pale pink', '#f7c6d4']];
+
+const accents = `<div class="accents" role="group" aria-label="Accent">${ACCENTS.map(([name, hex]) =>
+  `<button data-set-accent="${hex}" aria-pressed="false" aria-label="${name}" title="${name}" style="background:${hex}"></button>`).join('')}</div>`;
+
+const both = (inside) => `<div class="both">${['light', 'dark'].map((theme) => `<div class="theme-${theme}">${inside(theme)}</div>`).join('')}</div>`;
+
+const ratios = `<dl class="ratios"><dt>Text on the fill</dt><dd data-ratio="fill"></dd><dt>Outline on the page</dt><dd data-ratio="line"></dd><dt>Accent text on the page</dt><dd data-ratio="ink"></dd></dl>`;
+
+const specimen = (theme) => `<div class="section-head"><div><h2>${theme === 'light' ? 'Light' : 'Dark'}</h2></div><a href="#">View all</a></div>
+<div class="card">
+  <div class="setting inline"><div class="setting-text"><label class="setting-label" for="on-${theme}">Email me about changes</label></div><div class="setting-value"><input type="checkbox" class="switch" id="on-${theme}" checked></div></div>
+  <div class="setting inline"><div class="setting-text"><span class="setting-label">Website refresh</span></div><div class="setting-value"><span class="status info">In progress</span></div></div>
+</div>
+<div class="actions"><button class="primary">Save changes</button><button>Cancel</button></div>`;
+
+const swatch = (value) => `<span class="value"><i style="background:${value}"></i><code>${value}</code></span>`;
+
+/** Every color token in both themes. */
+function colors(tokens) {
+  const light = tokens(':root, .theme-light');
+  const dark = tokens(':root[data-theme="dark"], .theme-dark');
+  return `<div class="card table-card"><table class="data phone-list"><thead><tr><th>Token</th><th>Light</th><th>Dark</th></tr></thead><tbody>${
+    Object.keys(light).filter((name) => /^#/.test(light[name])).map((name) =>
+      `<tr><td><code>${name}</code></td><td data-label="Light">${swatch(light[name])}</td><td data-label="Dark">${swatch(dark[name])}</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+
+const TYPE = {
+  '--type-display': 'Front page name', '--type-title': 'Page name', '--type-heading': 'Heading in a page', '--type-lead': 'Dialog title',
+  '--type-body': 'Body text and group names', '--type-row': 'Tables, settings and tabs', '--type-label': 'Labels and hints', '--type-small': 'Fine print', '--type-count': '12',
+};
+
+export const groups = [
+  {
+    name: 'Start here',
+    pages: [
+      {
+        path: '', title: 'Overview',
+        body: ({ root }) => `<div class="intro"><h1>Pebble</h1><p>A design system for web apps, in plain CSS. Neutral grays, soft corners and one accent color make your content stand out.</p></div>
+${accents}
+${both(specimen)}
+<div class="doors">
+  <a class="card" href="${root}start/"><strong>Get started</strong><span>Install it, or copy what you need</span></a>
+  <a class="card" href="${root}rules/"><strong>Rules</strong><span>What every page follows</span></a>
+  <a class="card" href="${root}components/buttons/"><strong>Components</strong><span>Each part, live, with its code</span></a>
+</div>`,
+      },
+      {
+        path: 'start/', title: 'Get started',
+        body: ({ h2, readme }) => ['Install it', 'Copy it', 'Set the theme and accent', 'Use it with coding agents'].map((name) => h2(name) + readme(name)).join('\n'),
+      },
+      { path: 'rules/', title: 'Rules', body: ({ rules }) => rules('Rules') },
+      { path: 'contributing/', title: 'Change Pebble', body: ({ readme }) => readme('Change it') },
+    ],
+  },
+  {
+    name: 'Foundations',
+    pages: [
+      {
+        path: 'color/', title: 'Color',
+        body: ({ rules, h2, tokens }) => `${rules('Color')}
+${h2('Any accent can be read')}
+<p>An app picks one color. <code>brandFor()</code> in <code>theme.js</code> works out the rest for each theme, and changes it no more than it has to. Try the yellow or the pale pink.</p>
+${accents}
+${both((theme) => `${specimen(theme)}${ratios}`)}
+<p style="margin-top:14px">These are contrast ratios. Text needs 4.5, and an outline needs 3.</p>
+${h2('Values')}
+${colors(tokens)}`,
+      },
+      {
+        path: 'text/', title: 'Text',
+        body: ({ rules }) => `<div class="card"><div class="card-body">${Object.entries(TYPE).map(([name, sample]) =>
+          `<div class="type-line"><code>${name}</code><span style="font-size:var(${name})">${sample}</span></div>`).join('')}</div></div>
+<div style="margin-top:28px">${rules('Text')}</div>`,
+      },
+      {
+        path: 'corners/', title: 'Corners',
+        body: ({ rules, tokens }) => `${rules('Corners')}
+<div class="card" style="margin-top:20px"><div class="card-body corners">${Object.entries(tokens(':root {')).filter(([name]) => name.startsWith('--radius')).map(([name, value]) =>
+          `<div><i style="border-radius:var(${name})"></i><code>${name}<br>${value}</code></div>`).join('')}</div></div>`,
+      },
+      {
+        path: 'motion/', title: 'Motion',
+        body: ({ rules, h2, tokens }) => `${rules('Motion')}
+${h2('Speeds')}
+<p>Press one to see it.</p>
+<div class="card"><div class="card-body"><div class="chips speeds">${Object.entries(tokens(':root {')).filter(([name]) => /^--t(-fast|-move)?$/.test(name)).map(([name, value]) =>
+          `<button data-speed="${name}">${name} ${value}</button>`).join('')}</div><div class="speed-track"><i></i></div></div></div>`,
+      },
+      {
+        path: 'pages/', title: 'Pages',
+        body: ({ rules, example }) => `${example(`<div class="page-head">
+  <div>
+    <h1>Private notes</h1>
+    <p>Only you can see these.</p>
+  </div>
+  <span class="spacer"></span>
+  <button class="primary">New note</button>
+</div>`, { plain: true }).replace(/(<div class="example-view plain">[\s\S]*?)<h1>(.*?)<\/h1>/, '$1<h1 role="presentation">$2</h1>')}
+${rules('Pages')}`,
+      },
+    ],
+  },
+  {
+    name: 'Components',
+    pages: [
+      {
+        path: 'components/buttons/', title: 'Buttons',
+        body: ({ rules, h2, example, compare }) => `${example(`<div class="actions">
+  <button class="primary">Save changes</button>
+  <button>Cancel</button>
+  <button class="danger">Delete form</button>
+  <button class="link">Edit</button>
+  <button disabled>Not yet</button>
+</div>`)}
+${rules('Buttons')}
+${compare(['<div class="actions"><button class="primary">Save changes</button><button>Preview</button></div>', 'Give the page one main button.'],
+          ['<div class="actions"><button class="primary">Save changes</button><button class="primary">Preview</button></div>', 'Make people work out which one matters.'])}
+${compare(['<div class="actions"><button class="danger">Delete form</button><button>Keep it</button></div>', 'Say what the button does.'],
+          ['<div class="actions"><button>OK</button><button>Cancel</button></div>', 'Leave people to read the question again.'])}
+${h2('Icon button')}
+${example(`<button class="icon-btn" aria-label="Move up">↑</button>
+<button class="icon-btn" aria-label="Move down">↓</button>`)}
+${h2('Pick one from a few')}
+${example(`<div class="chips" role="group" aria-label="How often">
+  <button class="chip" aria-pressed="true">Every day</button>
+  <button class="chip" aria-pressed="false">Weekdays</button>
+  <button class="chip" aria-pressed="false">Never</button>
+</div>`)}`,
+      },
+      {
+        path: 'components/cards/', title: 'Cards',
+        body: ({ rules, example, compare }) => `${example(`<div class="stack">
+  <section class="section">
+    <div class="section-head"><div><h2>Storage</h2></div><button>Clean up</button></div>
+    <div class="card"><div class="card-body">4.2 GB of 10 GB used.</div></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><h2>Backups</h2></div></div>
+    <div class="card"><div class="empty">No backups yet</div></div>
+  </section>
+</div>`, { plain: true })}
+${rules('Cards')}
+${compare(['<div class="section-head"><div><h2>Backups</h2></div></div><div class="card"><div class="card-body">Every night at 2 AM</div></div>', 'Put the name above the card.'],
+          ['<div class="card"><div class="card-body"><strong>Backups</strong><div class="card" style="margin-top:10px"><div class="card-body">Every night at 2 AM</div></div></div></div>', 'Put a card in a card.'])}`,
+      },
+      {
+        path: 'components/dialogs/', title: 'Dialogs',
+        frames: { dialog: { title: 'A dialog on a phone', html: `<main class="frame-page">${dialog}</main>` } },
+        body: ({ rules, h2, example, frame }) => `${example(dialog)}
+<p>Open it with <code>showModal()</code>, which keeps the keyboard inside and lets Escape close it. Add <code>.wide</code> for one that needs the room.</p>
+${rules('Dialogs')}
+${h2('On a phone')}
+${frame('dialog', 'A dialog on a phone', { phone: true, height: 520 })}`,
+      },
+      {
+        path: 'components/menus/', title: 'Menus',
+        body: ({ rules, example }) => `${example(`<div class="menu-spot">
+  <button aria-haspopup="menu" aria-expanded="false">More actions</button>
+  <div class="menu" hidden>
+    <button>Copy link</button>
+    <button>Print</button>
+    <button class="danger">Delete</button>
+  </div>
+</div>`)}
+<p>The button's parent needs <code>position: relative</code>, which is what <code>.menu-spot</code> does here. Add <code>.above</code> to open upward, and <code>.leaving</code> for 100ms before hiding it.</p>
+${rules('Menus')}`,
+      },
+      {
+        path: 'components/messages/', title: 'Messages',
+        body: ({ rules, h2, example }) => `${example(`<div class="alert ok" role="status">Your changes are saved.</div>
+<div class="alert info">An update is being installed.</div>
+<div class="alert warn">This address is not confirmed yet.</div>
+<div class="alert error" role="alert">The email could not be sent. Check the address and try again.</div>`)}
+${rules('Messages')}
+${h2('Nothing to show')}
+${example('<div class="empty">Nothing here yet</div>')}
+${h2('Loading')}
+${example('<div class="loading" role="status">Loading…</div>')}`,
+      },
+      {
+        path: 'components/people/', title: 'People',
+        body: ({ rules, h2, example }) => `${example(`<span class="with-avatar">
+  <span class="avatar" aria-hidden="true">AP</span>
+  <span>Ada Park</span>
+</span>`)}
+${rules('People')}
+${h2('Something new')}
+${example(`<span class="with-avatar">
+  <span class="avatar" aria-hidden="true">SO</span>
+  <span>Sam Ortiz</span>
+  <span class="dot" role="img" aria-label="New"></span>
+</span>`)}`,
+      },
+      {
+        path: 'components/settings/', title: 'Settings and forms',
+        body: ({ rules, h2, example, compare }) => `${example(`<div class="card">
+  <div class="setting inline">
+    <div class="setting-text"><label class="setting-label" for="emails">Email me about changes</label></div>
+    <div class="setting-value"><input type="checkbox" class="switch" id="emails" checked></div>
+  </div>
+  <div class="setting inline">
+    <div class="setting-text">
+      <label class="setting-label" for="archive">Archive finished projects</label>
+      <p class="hint">After 14 days without a change.</p>
+    </div>
+    <div class="setting-value"><input type="checkbox" class="switch" id="archive"></div>
+  </div>
+  <div class="setting">
+    <div class="setting-text"><label class="setting-label" for="zone">Time zone</label></div>
+    <div class="setting-value"><select id="zone"><option>Eastern</option><option>Central</option></select></div>
+  </div>
+</div>`, { plain: true })}
+${rules('Settings and forms')}
+${compare(['<div class="setting inline"><div class="setting-text"><span class="setting-label">Archive finished projects</span><p class="hint">After 14 days without a change.</p></div></div>', 'Add what the name can’t say.'],
+          ['<div class="setting inline"><div class="setting-text"><span class="setting-label">Archive finished projects</span><p class="hint">Turn this on to archive finished projects.</p></div></div>', 'Say the name again.'])}
+${h2('Fields')}
+${example(`<div class="field">
+  <label for="name">Name</label>
+  <input type="text" id="name" value="Ada Park">
+</div>
+<div class="field">
+  <label for="reply">Reply address</label>
+  <input type="email" id="reply" placeholder="name@example.com">
+  <p class="hint">Replies go here instead of the sender.</p>
+</div>
+<div class="field">
+  <label for="notes">Notes</label>
+  <textarea id="notes"></textarea>
+</div>
+<div class="check">
+  <input type="checkbox" id="copy">
+  <label for="copy">Send a copy to me</label>
+</div>`)}
+${h2('Save bar')}
+<p>Change the name to see it.</p>
+${example(`<form>
+  <div class="field"><label for="project">Project name</label><input type="text" id="project" value="Website refresh"></div>
+  <div class="savebar">
+    <span class="savebar-text">Unsaved changes</span>
+    <button type="button">Discard</button>
+    <button type="button" class="primary">Save</button>
+  </div>
+</form>`)}
+<p>An app with a bar fixed to the bottom of a phone sets <code>--bottom-bar</code> to its height, so the save bar sits above it.</p>`,
+      },
+      {
+        path: 'components/sign-in/', title: 'Signing in',
+        frames: { 'sign-in': { title: 'Sign in', html: signIn } },
+        body: ({ rules, h2, frame, root, escape }) => `${frame('sign-in', 'A sign-in page', { height: 560 })}
+<p><a href="${root}frames/sign-in/">Open it as a page</a></p>
+${rules('Signing in')}
+${h2('On a phone')}
+${frame('sign-in', 'A sign-in page on a phone', { phone: true, height: 700 })}
+${h2('Code')}
+<div class="prose"><pre tabindex="0"><code>${escape(signIn)}</code></pre></div>`,
+      },
+      {
+        path: 'components/status/', title: 'Status',
+        body: ({ rules, example, compare }) => `${example(`<span class="status">On hold</span> ·
+<span class="status info">In progress</span> ·
+<span class="status ok">Finished</span> ·
+<span class="status warn">Due today</span> ·
+<span class="status error">Overdue</span>`)}
+${rules('Status')}
+${compare(['<div class="stack"><span class="status info">In progress</span><span class="status warn">Due today</span><span class="status">On hold</span></div>', 'Color the text.'],
+          ['<div class="stack" style="align-items:flex-start"><span class="pill info">In progress</span><span class="pill warn">Due today</span><span class="pill ok">Finished</span></div>', 'Put every status in a pill.'])}`,
+      },
+      {
+        path: 'components/tables/', title: 'Tables',
+        frames: { table: { title: 'A table on a phone', html: `<main class="frame-page">${table}</main>` } },
+        body: ({ rules, h2, example, frame }) => `${example(table, { plain: true })}
+${rules('Tables')}
+${h2('On a phone')}
+${frame('table', 'A table on a phone', { phone: true, height: 560 })}`,
+      },
+      {
+        path: 'components/tabs/', title: 'Tabs and views',
+        body: ({ rules, h2, example }) => `${h2('Tabs')}
+${example(`<nav class="tabs" aria-label="Sections">
+  <a href="#" aria-current="page">General</a>
+  <a href="#">People</a>
+  <a href="#">Notifications</a>
+</nav>`)}
+${h2('Views')}
+${example(`<div class="views" role="group" aria-label="Views">
+  <button aria-pressed="true">Open <span class="count">4</span></button>
+  <button aria-pressed="false">Mine <span class="count">2</span></button>
+  <button aria-pressed="false">Finished <span class="count">1</span></button>
+</div>`)}
+${h2('Which to use')}
+${rules('Tabs and views')}`,
+      },
+    ],
+  },
+];
