@@ -189,7 +189,7 @@ const carousel = `<div class="carousel" role="group" aria-label="What it does" t
 </div>
 ${dots}`;
 
-const vtabs = `<div class="vtabs playing" style="--tall:320px">${SHOWN.map(([name, text, sample], i) => `
+const vtabs = `<div class="vtabs playing">${SHOWN.map(([name, text, sample], i) => `
   <details name="what-it-does"${i ? '' : ' open'}>
     <summary><h3>${name}</h3></summary>
     <p>${text}</p>

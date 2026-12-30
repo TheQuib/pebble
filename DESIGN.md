@@ -122,7 +122,7 @@ A few names in a list, and what the open one is about beside them (`.vtabs`). Th
 - Use three to six. Only one shows at a time, so what everyone has to see goes on the page instead.
 - The name has to make sense by itself. It's all most people read.
 - One is always open, and pressing it again leaves it open.
-- Set `--tall` to the height of the list with its longest one open, so nothing under it moves.
+- The list is as tall as it is with its longest one open, whichever is open, so nothing under it moves.
 - On a phone they're a carousel.
 - A timer (`.playing`) is for a front page, never inside an app. Each one stays for 8 seconds.
 
@@ -130,6 +130,7 @@ The styles don't do the rest. When building one:
 
 - Give each `<details>` the same `name`, so opening one closes the last.
 - On a phone, take the `name` off and open them all. Take each `summary` out of the tab order and give it `role="presentation"`, because there's nothing left to press.
+- Set `--tall` to that height. Measure it, and again when the width changes or the typeface loads, with `.measuring` on so nothing animates.
 - For the timer, open the next one when the `vtabs-fill` animation ends. Take `.playing` off for good when someone picks one, and add `.away` while the list is off screen.
 - The timer doesn't run on a phone, or for anyone whose device asks for less motion.
 

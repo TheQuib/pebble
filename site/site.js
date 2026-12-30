@@ -367,6 +367,34 @@ all('.vtabs').forEach((list) => {
   };
   arrange();
   beside.addEventListener('change', arrange);
+  // As tall as the longest one makes it, or the tallest sample.
+  const measure = () => {
+    if (!beside.matches) return;
+    const open = items.find((d) => d.open);
+    list.classList.add('measuring');
+    for (const d of items) { d.removeAttribute('name'); d.open = true; }
+    const opened = items.map((d) => d.offsetHeight);
+    const samples = items.map((d) => {
+      const panel = d.querySelector('.vtabs-panel');
+      const { paddingTop, paddingBottom } = getComputedStyle(panel);
+      return panel.firstElementChild.offsetHeight + parseFloat(paddingTop) + parseFloat(paddingBottom);
+    });
+    for (const d of items) d.open = false;
+    const closed = items.map((d) => d.offsetHeight);
+    const words = Math.max(...opened.map((h, i) => h - closed[i]));
+    list.style.setProperty('--tall', `${Math.ceil(Math.max(closed.reduce((a, b) => a + b) + words, ...samples))}px`);
+    open.open = true;
+    for (const d of items) d.setAttribute('name', group);
+    list.getBoundingClientRect(); // The browser has to see it without the animations first.
+    list.classList.remove('measuring');
+  };
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === width) return;
+    width = entry.contentRect.width;
+    measure();
+  }).observe(list);
+  document.fonts.ready.then(measure);
   list.addEventListener('click', (e) => {
     const picked = e.target.closest('summary')?.parentElement;
     if (!picked) return;
