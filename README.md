@@ -9,7 +9,7 @@ See the rules and every part at **[quibtech.com/pebble](https://quibtech.com/peb
 For an app built with a bundler, such as Vite:
 
 ```bash
-npm install github:TheQuib/pebble#v0.3.0
+npm install github:TheQuib/pebble#v0.4.0
 ```
 
 Import the styles once, before the app's own:
