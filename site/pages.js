@@ -574,8 +574,8 @@ ${rules('Tabs and views')}`,
 <p>They move by themselves until you press one. <a href="${root}frames/vertical-tabs/">Open it as a page</a></p>
 ${rules('Vertical tabs')}
 ${h2('On a phone')}
-<p>The same page.</p>
-${frame('vertical-tabs', 'Vertical tabs on a phone', { phone: true, height: 420 })}
+<p>There's no room for the list, so the same page shows a <a href="${root}components/carousel/">carousel</a>, with the same cards and dots.</p>
+${frame('vertical-tabs', 'Vertical tabs as a carousel on a phone', { phone: true, height: 420 })}
 ${h2('Code')}
 <div class="prose"><pre class="tall" tabindex="0"><code>${escape(vtabs)}</code></pre></div>`,
       },
