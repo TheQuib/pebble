@@ -2,7 +2,7 @@
 
 A shared look for web apps: colors, text, corners and base styles in plain CSS, a helper that keeps any accent color readable, and [the rules](DESIGN.md). It works with any framework.
 
-`npm install`, then `npm run site` to see the rules and every part at http://localhost:5180.
+See the rules and every part at **[quibtech.com/pebble](https://quibtech.com/pebble/)**. To run the site on your computer, use `npm install`, then `npm run site`, and open http://localhost:5180.
 
 ## Install it
 
