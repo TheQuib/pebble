@@ -20,6 +20,15 @@ test('every rule in DESIGN.md is on the site', () => {
   }
 });
 
+test('code in README.md reaches the site whole', () => {
+  const text = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const start = text(files.get('start/index.html'));
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const blocks = [...readme.matchAll(/^```\w*\n([\s\S]*?)^```/gm)].map((m) => m[1]);
+  assert.ok(blocks.length > 0);
+  for (const code of blocks) assert.ok(start.includes(code.trim()), code);
+});
+
 test('every class in pebble.css is shown', () => {
   const css = readFileSync(new URL('../pebble.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@import[^;]+;/g, '');
   const used = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));

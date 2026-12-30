@@ -15,9 +15,17 @@ const FONTS = 'node_modules/@fontsource-variable/instrument-sans';
 export const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** The parts of a Markdown file by their ## heading. What comes before the first is under ''. */
+/** The parts of a Markdown file by their ## heading. What comes before the first is under ''.
+ *  A ## inside a block of code is part of the code. */
 export function sections(file) {
-  const [intro, ...rest] = read(file).split(/^## /m);
+  let code = false;
+  const chunks = [[]];
+  for (const line of read(file).split('\n')) {
+    if (line.startsWith('```')) code = !code;
+    if (!code && line.startsWith('## ')) chunks.push([line.slice(3)]);
+    else chunks.at(-1).push(line);
+  }
+  const [intro, ...rest] = chunks.map((lines) => lines.join('\n') + '\n');
   const parts = { '': intro.replace(/^# .*\n/, '').trim() };
   for (const part of rest) {
     const end = part.indexOf('\n');
