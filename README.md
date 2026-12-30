@@ -77,3 +77,7 @@ An app with a bar fixed to the bottom of a phone sets `--bottom-bar` to its heig
 - After changing `theme.js`, run `npm run types`.
 - Show anything new on the sample page, and say when to use it in `DESIGN.md`.
 - To release, raise the version in `package.json`, commit, and push a tag with the same number. Each app moves to it by installing the new tag.
+
+## License
+
+[MIT](LICENSE). The Instrument Sans typeface has its own license, the SIL Open Font License.
