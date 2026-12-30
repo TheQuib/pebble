@@ -264,7 +264,7 @@ ${both(specimen)}
       },
       {
         path: 'start/', title: 'Get started',
-        body: ({ h2, readme }) => ['Install it', 'Copy it', 'Set the theme and accent', 'Use it with coding agents'].map((name) => h2(name) + readme(name)).join('\n'),
+        body: ({ h2, readme }) => ['Install it', 'Copy it', 'Set the theme and accent', 'Move the tabs', 'Use it with coding agents'].map((name) => h2(name) + readme(name)).join('\n'),
       },
       { path: 'rules/', title: 'Rules', body: ({ rules }) => rules('Rules') },
       { path: 'contributing/', title: 'Change Pebble', body: ({ readme }) => readme('Change it') },
@@ -557,6 +557,7 @@ ${example(`<nav class="tabs" aria-label="Sections">
   <a href="#" aria-current="page">General</a>
   <a href="#">People</a>
   <a href="#">Notifications</a>
+  <a href="#">Billing</a>
 </nav>`)}
 ${h2('Views')}
 ${example(`<div class="views" role="group" aria-label="Views">

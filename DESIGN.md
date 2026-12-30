@@ -114,6 +114,8 @@ The styles don't do the rest. When building one:
 
 - `.tabs` are the parts of one page. Each is a link, so it can be bookmarked.
 - `.views` are ways to see one list. Each is a button with how many are in it.
+- The line under `.tabs` glides to the one that opens, and lights up the names on its way. `animateTabs()` in `tabs.js` does it, called once when the app starts. Without it, the line is just there.
+- Mark the open tab with `aria-current="page"`, and keep the row on the page when another one opens. A row that's drawn again has nothing to glide from.
 
 ## Vertical tabs
 
@@ -219,7 +221,7 @@ Initials are on gray, with the picture over them. Don't give people colors: they
 
 ## Motion
 
-- Only what changes place moves: a menu from its button, a sheet, the save bar, something opening from its row, a page pushing another aside. Pages, lists and tables are just there.
+- Only what changes place moves: a menu from its button, a sheet, the save bar, something opening from its row, a page pushing another aside, the line under the tabs. Pages, lists and tables are just there.
 - Apart from loaders, nothing takes longer than `--t-move`, and nothing moves while someone types.
 - Use the speed tokens. They're zero for anyone whose device asks for less motion.
 - Only two things keep moving: a loader, while something loads, and vertical tabs on a timer, until someone picks one.

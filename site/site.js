@@ -1,4 +1,5 @@
 import { applyTheme, brandFor, contrastRatio, DEFAULT_BRAND, parseHex, readStoredPreference, storePreference } from './theme.js';
+import { animateTabs } from './tabs.js';
 
 const THEME = 'pebble.site.theme';
 const ACCENT = 'pebble.site.accent';
@@ -77,6 +78,8 @@ all('.copy').forEach((button) => button.addEventListener('click', async () => {
 }));
 
 // --- what the examples do ----------------------------------------------------------
+
+animateTabs();
 
 // An example's links and forms go nowhere.
 document.addEventListener('click', (e) => {

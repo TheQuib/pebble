@@ -1,6 +1,6 @@
 {
   "name": "pebble",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "description": "Pebble: a shared look for web apps. Plain CSS, an accent color helper, and the rules.",
   "license": "MIT",
@@ -12,6 +12,10 @@
     "./theme": {
       "types": "./theme.d.ts",
       "default": "./theme.js"
+    },
+    "./tabs": {
+      "types": "./tabs.d.ts",
+      "default": "./tabs.js"
     }
   },
   "files": [
@@ -20,6 +24,8 @@
     "fonts.css",
     "theme.js",
     "theme.d.ts",
+    "tabs.js",
+    "tabs.d.ts",
     "DESIGN.md"
   ],
   "sideEffects": [
@@ -27,7 +33,7 @@
   ],
   "scripts": {
     "test": "node --test",
-    "types": "tsc theme.js --allowJs --checkJs --strict --declaration --emitDeclarationOnly --target es2022 --lib es2022,dom --outDir .",
+    "types": "tsc theme.js tabs.js --allowJs --checkJs --strict --declaration --emitDeclarationOnly --target es2022 --lib es2022,dom --outDir .",
     "site": "node --watch site/serve.js",
     "build": "node site/build.js"
   },

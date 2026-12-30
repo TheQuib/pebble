@@ -9,7 +9,7 @@ See the rules and every part at **[quibtech.com/pebble](https://quibtech.com/peb
 For an app built with a bundler, such as Vite:
 
 ```bash
-npm install github:TheQuib/pebble#v0.6.1
+npm install github:TheQuib/pebble#v0.7.0
 ```
 
 Import the styles once, before the app's own:
@@ -25,7 +25,7 @@ To keep the app's own styles and use only Pebble's values, import `pebble/tokens
 
 For an app without a build step, or one that needs only some of it:
 
-1. Copy `tokens.css` and `pebble.css` into the same folder. Add `theme.js` if the app has an accent color of its own.
+1. Copy `tokens.css` and `pebble.css` into the same folder. Add `theme.js` if the app has an accent color of its own, and `tabs.js` if its tabs should move.
 2. Link `pebble.css` before the app's own styles. It brings in `tokens.css` itself.
 3. Load the Instrument Sans typeface. Without it, text uses the device's own font.
 
@@ -58,6 +58,18 @@ To avoid a flash of the wrong theme, put this in the page's `<head>`, with the s
 
 The save bar sits above Pebble's bottom bar on a phone. An app with a bottom bar of its own sets `--bottom-bar` to its height.
 
+## Move the tabs
+
+To make the line glide from one tab to the next, run this once when the app starts:
+
+```js
+import { animateTabs } from 'pebble/tabs';
+
+animateTabs();
+```
+
+It follows `aria-current="page"`, so it works with any router that changes tabs without loading a new page.
+
 ## Use it with coding agents
 
 `DESIGN.md` says which part to use and when. Point an agent at it by adding this to its instructions, such as `AGENTS.md` or `CLAUDE.md`:
@@ -73,7 +85,7 @@ If you copied the files, copy `DESIGN.md` too and use its path.
 
 - A look every app should have goes here. A part only one app needs stays in that app until a second one wants it.
 - `npm test` checks that both themes match, that text can be read, and that `pebble.css` takes its colors and text sizes from the tokens.
-- After changing `theme.js`, run `npm run types`.
+- After changing `theme.js` or `tabs.js`, run `npm run types`.
 - Say when to use anything new in `DESIGN.md`, and show it in `site/pages.js`. The site takes its words from `DESIGN.md` and this file, so don't write them twice.
 - `npm run build` writes the site to `dist/`, for any static host.
 - To release, raise the version in `package.json`, commit, and push a tag with the same number. Each app moves to it by installing the new tag.
