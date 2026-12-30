@@ -11,7 +11,7 @@ The values are in `tokens.css`, the parts in `pebble.css`, and `npm run site` sh
 3. **Color is never the only signal.** The word is always there too.
 4. **Leave things out.** Each hint, box, icon and line has to earn its place.
 5. **Text has a contrast of at least 4.5, and shapes at least 3.** The tests check the tokens.
-6. **Everything works on a phone.** Nothing scrolls sideways except a row of tabs, and anything to tap is about 44px.
+6. **Everything works on a phone.** Nothing scrolls sideways except a row of tabs and a carousel, and anything to tap is about 44px.
 
 ## Color
 
@@ -115,6 +115,40 @@ The styles don't do the rest. When building one:
 - `.tabs` are the parts of one page. Each is a link, so it can be bookmarked.
 - `.views` are ways to see one list. Each is a button with how many are in it.
 
+## Vertical tabs
+
+A few names in a list, and what the open one is about beside them (`.vtabs`). They're for showing what something does, such as the features on a front page. For the parts of a page in an app, use `.tabs`.
+
+- Use three to six. Only one shows at a time, so what everyone has to see goes on the page instead.
+- The name has to make sense by itself. It's all most people read.
+- One is always open, and pressing it again leaves it open.
+- Set `--tall` to the height of the list with its longest one open, so nothing under it moves.
+- On a phone they're a carousel.
+- A timer (`.playing`) is for a front page, never inside an app. Each one stays for 8 seconds.
+
+The styles don't do the rest. When building one:
+
+- Give each `<details>` the same `name`, so opening one closes the last.
+- On a phone, take the `name` off and open them all. Take each `summary` out of the tab order and give it `role="presentation"`, because there's nothing left to press.
+- For the timer, open the next one when the `vtabs-fill` animation ends. Take `.playing` off for good when someone picks one, and add `.away` while the list is off screen.
+- The timer doesn't run on a phone, or for anyone whose device asks for less motion.
+
+## Carousel
+
+Cards in a row to swipe (`.carousel`), for a few things of the same kind on a phone. Where there's room to show them all, show them all.
+
+- The next card shows at the side. That's what says there's more.
+- Keep a card short enough to see whole on a phone, about 600px.
+- Set `--edge` to the page's side padding, and the row reaches the edges of the screen.
+- It never moves by itself.
+- Put `.carousel-dots` under it: a button for each card, with the card's name as its label.
+
+The styles don't do the rest. When building one:
+
+- Pressing a dot scrolls to its card. Mark the current one with `aria-current` as the row scrolls.
+- The last card stops at the right edge, so at the end of the row the last dot is the current one.
+- Give the row a label and `tabindex="0"`, so the arrow keys can scroll it.
+
 ## Menus
 
 - For the actions that don't earn a button of their own. The main action is never in one.
@@ -187,7 +221,7 @@ Initials are on gray, with the picture over them. Don't give people colors: they
 - Only what changes place moves: a menu from its button, a sheet, the save bar, something opening from its row, a page pushing another aside. Pages, lists and tables are just there.
 - Apart from loaders, nothing takes longer than `--t-move`, and nothing moves while someone types.
 - Use the speed tokens. They're zero for anyone whose device asks for less motion.
-- Only a loader keeps moving, and only while something loads.
+- Only two things keep moving: a loader, while something loads, and vertical tabs on a timer, until someone picks one.
 
 ## Signing in
 
