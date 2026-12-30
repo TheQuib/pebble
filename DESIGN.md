@@ -102,6 +102,24 @@ Corners grow with the thing they're on: `--radius-s` for code, `--radius` for co
 - For the actions that don't earn a button of their own. The main action is never in one.
 - What removes something goes last, with `.danger`.
 
+## Lists to choose from
+
+- A form has a `select`. Use `.pick` where a value is changed in the place it's shown, such as the details beside a record.
+- The list unfolds under its row and moves the rest down, so it never covers what someone is comparing with. The arrow points right, and down once it's open.
+- The choices line up under the current value, on one shaded block with their row. At the left edge they'd read as more rows.
+- One list is open at a time. Choosing saves, closes the list and says so in the row. Escape, or a click anywhere else, closes it.
+- From nine choices up, put a box to filter them at the top.
+- On a phone the list is a page that pushes the rest aside (`.pushes`), with a back arrow. A swipe to the right goes back too, and both halves follow the finger.
+- When something has to be chosen, the empty value is outlined and says so: "Choose (required)" (`.pick-required`). It turns red only after someone tries to go on without it.
+
+The styles don't do the rest. When building one:
+
+- The focus goes to the list, or its filter box, and back to the row when it closes. Not to the box on a phone, where the keyboard would cover the list.
+- Arrow keys move a highlight, Enter chooses, and a letter goes to the next choice that starts with it.
+- Close on `click`, not `mousedown`. Folding the list moves what's under the pointer, and the click would miss it.
+- Focus a page that's still sliding in with `preventScroll`, or the browser scrolls to it and the slide is lost.
+- An iPhone has its own swipe back from the left edge, which leaves the page. Hold it off by canceling `touchstart` there, and pass on a tap.
+
 ## Messages
 
 - Use `.alert` for what someone needs to know now, at the top of what it's about: `.ok`, `.info`, `.warn` or `.error`.
@@ -126,7 +144,7 @@ Initials are on gray, with the picture over them. Don't give people colors: they
 
 ## Motion
 
-- Only what changes place moves: a menu from its button, a sheet, the save bar, something opening from its row. Pages, lists and tables are just there.
+- Only what changes place moves: a menu from its button, a sheet, the save bar, something opening from its row, a page pushing another aside. Pages, lists and tables are just there.
 - Nothing takes longer than `--t-move`, and nothing moves while someone types.
 - Use the speed tokens. They're zero for anyone whose device asks for less motion.
 - "Loading…" shows only when a load is slow enough to notice.

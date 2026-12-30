@@ -287,6 +287,90 @@ table.data .nowrap { white-space: nowrap; }
 .menu button.danger { color: var(--danger); }
 .menu.leaving { animation: menu-out 100ms var(--ease-in) forwards; pointer-events: none; }
 
+/* --- lists to choose from ------------------------------------------------- */
+
+/* A value changed where it is shown. The row is a button: name, value, arrow.
+   Its list unfolds under it, with the choices under the value. An app sets
+   --pick-name to change how wide the names are. Add .leaving to the fold for
+   --t before taking it away. */
+.pick { font-size: var(--type-row); }
+.pick-row {
+  width: 100%; min-height: 40px; padding: 0 8px; gap: 8px; justify-content: flex-start;
+  border: 0; background: none; font-weight: 400; text-align: left;
+}
+.pick-row:hover { background: color-mix(in srgb, var(--bg) 50%, var(--surface)); }
+.pick-row:active:not(:disabled) { transform: none; }
+.pick-name { flex: none; width: var(--pick-name, 96px); color: var(--muted); }
+.pick-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-arrow { flex: none; color: var(--muted); transition: transform var(--t) var(--ease); }
+[aria-haspopup="listbox"][aria-expanded="true"] .pick-arrow { transform: rotate(90deg); }
+
+/* Nothing chosen yet, and something has to be. .missing once they've tried without. */
+.pick-required {
+  display: inline-block; padding: 3px 10px; border: 1px solid var(--brand-line); border-radius: var(--radius);
+  color: var(--brand-ink); font-weight: 600;
+}
+.pick-required.missing { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+
+/* Open, the row and its list are one shaded block. */
+.pick:has(> .pick-fold:not([hidden])) > .pick-row { border-radius: var(--radius) var(--radius) 0 0; background: var(--bg); }
+/* The 1fr is written out because an animation can't end at an automatic height. */
+.pick-fold {
+  display: grid; grid-template-rows: 1fr; border-radius: 0 0 var(--radius) var(--radius); background: var(--bg);
+  animation: unfold var(--t) var(--ease);
+}
+.pick-fold[hidden] { display: none; }
+.pick-fold > div { min-height: 0; overflow: hidden; }
+.pick-fold.leaving { animation: fold var(--t) var(--ease) forwards; pointer-events: none; }
+.pick-choices { padding: 0 4px 6px calc(var(--pick-name, 96px) + 8px); }
+.pick-choices input { margin-bottom: 4px; }
+.pick-choices input:focus { outline-offset: -2px; }
+
+/* Positioned, for the choices' offsetTop. */
+.pick-list { position: relative; max-height: 264px; overflow-y: auto; overscroll-behavior: contain; font-size: var(--type-row); }
+.pick-list:focus { outline: none; }
+.pick-list [role="option"] {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 6px 8px;
+  border-radius: var(--radius); line-height: 1.35; overflow-wrap: anywhere; cursor: pointer;
+}
+.pick-list [aria-selected="true"] { font-weight: 600; }
+.pick-list [aria-selected="true"]::after {
+  content: ""; flex: none; width: 6px; height: 11px; margin: -3px 5px 0 0;
+  border: solid var(--brand-ink); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.pick-list [aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pick-list [role="option"]:not([aria-disabled="true"]):hover { background: var(--surface); }
+/* Where the arrow keys are. */
+.pick-list [data-at] { background: var(--surface); box-shadow: inset 0 0 0 2px var(--brand-line); }
+@media (pointer: coarse) {
+  .pick-row, .pick-list [role="option"] { min-height: 44px; }
+}
+
+/* On a phone the list is a page instead, and what it came from moves aside for
+   it. data-push goes on .pushes: "in" to open, "out" for --t to close, then
+   nothing. While a finger drags it back, "drag" with --swipe as how far;
+   "settle" if it is let go too soon. */
+.pushes { position: relative; overflow: hidden; overflow: clip; }
+.push-page { position: absolute; inset: 0; display: flex; flex-direction: column; transform: translateX(var(--swipe, 0px)); }
+.push-page[hidden] { display: none; }
+.push-head { flex: none; display: flex; align-items: center; gap: 4px; padding: 4px 0; }
+.push-head h2 { margin: 0; font-size: var(--type-lead); font-weight: 600; }
+.push-head button { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--muted); }
+.push-page .pick-list {
+  max-height: none; border: 1px solid var(--border); border-radius: var(--radius-l); background: var(--surface);
+  font-size: var(--type-body);
+}
+.push-page .pick-list [role="option"] { min-height: 48px; padding: 10px 16px; border-radius: 0; }
+.push-page .pick-list [role="option"] + [role="option"] { border-top: 1px solid var(--border); }
+.push-page .pick-list [role="option"]:not([aria-disabled="true"]):hover { background: var(--bg); }
+.pushes:is([data-push="in"], [data-push="drag"], [data-push="settle"]) > .push-from { transform: translateX(calc(-100% + var(--swipe, 0px))); }
+/* Both halves are animations. Were one a transition, they would drift apart. */
+.pushes[data-push="in"] > .push-from { animation: push-aside var(--t-move) var(--ease); }
+.pushes[data-push="in"] > .push-page { animation: push-in var(--t-move) var(--ease); }
+.pushes[data-push="settle"] > :is(.push-from, .push-page) { transition: transform var(--t-move) var(--ease); }
+.pushes[data-push="out"] > .push-from { animation: push-back var(--t) var(--ease-in) both; }
+.pushes[data-push="out"] > .push-page { animation: push-out var(--t) var(--ease-in) both; }
+
 /* --- dialogs -------------------------------------------------------------- */
 
 /* A <dialog>. No padding on it, so a click on the backdrop can be told from one
@@ -411,6 +495,12 @@ table.data .nowrap { white-space: nowrap; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes menu-in { from { opacity: 0; transform: scale(0.96); } }
 @keyframes menu-out { to { opacity: 0; transform: scale(0.98); } }
+@keyframes unfold { from { grid-template-rows: 0fr; } }
+@keyframes fold { to { grid-template-rows: 0fr; } }
+@keyframes push-in { from { transform: translateX(100%); } }
+@keyframes push-aside { from { transform: none; } }
+@keyframes push-out { from { transform: translateX(var(--swipe, 0px)); } to { transform: translateX(100%); } }
+@keyframes push-back { from { transform: translateX(calc(-100% + var(--swipe, 0px))); } to { transform: none; } }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes savebar-in { from { opacity: 0; transform: translateY(16px); } }
 @keyframes savebar-out { to { opacity: 0; transform: translateY(16px); } }

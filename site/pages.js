@@ -21,6 +21,47 @@ const dialog = `<button aria-haspopup="dialog" aria-controls="edit">Edit person<
   </div>
 </dialog>`;
 
+const ARROW = '<svg class="pick-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+
+const REQUIRED = '<span class="pick-required">Choose (required)</span>';
+const PICKS = [
+  ['Status', 'In progress', ['Open', 'In progress', 'On hold', 'Finished']],
+  ['Owner', 'Ada Park', ['Ada Park', 'Ben Cole', 'Chris Diaz', 'Dana Fox', 'Eli Grant', 'Finn Hale', 'Gia Ito', 'Hana Jones', 'Sam Ortiz']],
+  ['Category', null, ['Design', 'Research', 'Support']],
+];
+
+const choices = (name, chosen, options, indent) => `<div class="pick-list" role="listbox" aria-label="${name}" tabindex="0">${options.map((o) =>
+  `\n${indent}  <div role="option" aria-selected="${o === chosen}">${o}</div>`).join('')}\n${indent}</div>`;
+
+const pickRow = (name, chosen, attributes) => `<button class="pick-row" ${attributes}>
+    <span class="pick-name">${name}</span>
+    <span class="pick-value">${chosen ?? REQUIRED}</span>
+    ${ARROW}
+  </button>`;
+
+const picks = (list) => list.map(([name, chosen, options]) => `<div class="pick">
+  ${pickRow(name, chosen, 'aria-haspopup="listbox" aria-expanded="false"')}
+  <div class="pick-fold" hidden><div><div class="pick-choices">${options.length > 8 ? `
+    <input type="text" placeholder="Filter" aria-label="Filter ${name.toLowerCase()}" autocomplete="off">` : ''}
+    ${choices(name, chosen, options, '    ')}
+  </div></div></div>
+</div>`).join('\n');
+
+const pushes = `<div class="pushes">
+<div class="push-from">
+<div class="card"><div class="card-body" style="padding:6px">
+${PICKS.map(([name, chosen]) => `<div class="pick">
+  ${pickRow(name, chosen, `aria-controls="page-${name.toLowerCase()}" aria-expanded="false"`)}
+</div>`).join('\n')}
+</div></div>
+</div>
+${PICKS.map(([name, chosen, options]) => `<div class="push-page" id="page-${name.toLowerCase()}" role="dialog" aria-label="${name}" hidden>
+  <div class="push-head"><button aria-label="Back">${BACK}</button><h2>${name}</h2></div>
+  ${choices(name, chosen, options, '  ')}
+</div>`).join('\n')}
+</div>`;
+
 const row = (name, initials, owner, tone, status, updated) => `
     <tr>
       <td><strong>${name}</strong></td>
@@ -208,6 +249,19 @@ ${compare(['<div class="section-head"><div><h2>Backups</h2></div></div><div clas
 ${rules('Dialogs')}
 ${h2('On a phone')}
 ${frame('dialog', 'A dialog on a phone', { phone: true, height: 520 })}`,
+      },
+      {
+        path: 'components/lists/', title: 'Lists to choose from',
+        frames: { list: { title: 'A list on a phone', html: `<main>${pushes}</main>` } },
+        body: ({ rules, h2, example, compare, frame }) => `${example(`<div style="max-width:320px">
+${picks(PICKS)}
+</div>`)}
+${rules('Lists to choose from')}
+${compare([`<div>${pickRow('Category', null, 'type="button"')}</div>`, 'Say that something has to be chosen.'],
+          [`<div>${pickRow('Category', '<span class="pick-required missing">Choose (required)</span>', 'type="button"')}</div>`, 'Start in red, before anyone has done anything wrong.'])}
+${h2('On a phone')}
+<p>Press a row, then go back with the arrow, or by swiping on a touch screen.</p>
+${frame('list', 'A list on a phone', { phone: true, height: 460 })}`,
       },
       {
         path: 'components/menus/', title: 'Menus',

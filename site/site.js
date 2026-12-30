@@ -131,6 +131,135 @@ document.addEventListener('keydown', (e) => {
   });
 });
 
+/** What a list to choose from does: clicks, keys and the filter box. */
+function chooser(root, pick, close) {
+  const list = root.querySelector('.pick-list');
+  const box = root.querySelector('input');
+  const shown = () => all('[role="option"]', list).filter((o) => !o.hidden);
+  const mark = (option) => {
+    all('[data-at]', list).forEach((o) => o.removeAttribute('data-at'));
+    if (!option) return;
+    option.setAttribute('data-at', '');
+    const { offsetTop: top, offsetHeight: height } = option;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (top + height > list.scrollTop + list.clientHeight) list.scrollTop = top + height - list.clientHeight;
+  };
+  const choose = (option) => {
+    all('[role="option"]', list).forEach((o) => o.setAttribute('aria-selected', String(o === option)));
+    pick(option.textContent);
+    close();
+  };
+  list.addEventListener('click', (e) => { const option = e.target.closest('[role="option"]'); if (option) choose(option); });
+  box?.addEventListener('input', () => {
+    all('[role="option"]', list).forEach((o) => {
+      o.hidden = !o.textContent.toLowerCase().includes(box.value.trim().toLowerCase());
+      o.style.display = o.hidden ? 'none' : '';
+    });
+    mark(shown()[0]);
+  });
+  root.addEventListener('keydown', (e) => {
+    const options = shown();
+    const at = options.findIndex((o) => o.hasAttribute('data-at'));
+    const from = at < 0 ? options.findIndex((o) => o.getAttribute('aria-selected') === 'true') : at;
+    const n = options.length;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown' && n) mark(options[(from + 1) % n]);
+    else if (e.key === 'ArrowUp' && n) mark(options[(Math.max(from, 0) - 1 + n) % n]);
+    else if (e.key === 'Enter' && e.target.matches('input, .pick-list')) { if (options[from]) choose(options[from]); }
+    else if (e.key.length === 1 && e.target === list && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      mark([...options.slice(from + 1), ...options.slice(0, from + 1)].find((o) => o.textContent.toLowerCase().startsWith(e.key.toLowerCase())));
+    } else return;
+    e.preventDefault();
+    e.stopPropagation();
+  });
+  return {
+    focus(preventScroll = true) { (box ?? list).focus({ preventScroll }); },
+    reset() {
+      if (box) { box.value = ''; box.dispatchEvent(new Event('input')); }
+      mark(null);
+    },
+  };
+}
+
+// Under its row.
+all('.pick:has(> .pick-fold)').forEach((spot) => {
+  const row = spot.querySelector('.pick-row');
+  const fold = spot.querySelector('.pick-fold');
+  const set = (open) => {
+    if (open === (row.getAttribute('aria-expanded') === 'true')) return;
+    row.setAttribute('aria-expanded', String(open));
+    fold.classList.toggle('leaving', !open);
+    if (open) { list.reset(); fold.hidden = false; list.focus(); } else {
+      setTimeout(() => { if (fold.classList.contains('leaving')) { fold.hidden = true; fold.classList.remove('leaving'); } }, 200);
+    }
+  };
+  const list = chooser(fold, (text) => { row.querySelector('.pick-value').textContent = text; }, () => { set(false); row.focus(); });
+  row.addEventListener('click', () => set(row.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => { if (!spot.contains(e.target)) set(false); });
+});
+
+// As a page, on a phone.
+all('.pushes').forEach((sheet) => {
+  const from = sheet.querySelector('.push-from');
+  all('.pick-row', sheet).forEach((row) => {
+    const page = document.getElementById(row.getAttribute('aria-controls'));
+    const close = () => {
+      sheet.dataset.push = 'out';
+      row.setAttribute('aria-expanded', 'false');
+      from.inert = false;
+      row.focus({ preventScroll: true });
+      setTimeout(() => { page.hidden = true; delete sheet.dataset.push; sheet.style.removeProperty('--swipe'); }, 200);
+    };
+    const list = chooser(page, (text) => { row.querySelector('.pick-value').textContent = text; }, close);
+    row.addEventListener('click', () => {
+      if (sheet.dataset.push) return;
+      list.reset();
+      page.hidden = false;
+      sheet.dataset.push = 'in';
+      row.setAttribute('aria-expanded', 'true');
+      from.inert = true;
+      list.focus();
+    });
+    page.querySelector('.push-head button').addEventListener('click', close);
+
+    // Past a third of the way, or flicked, it goes back.
+    let start = null;
+    let far = 0;
+    let last = null;
+    let speed = 0;
+    page.addEventListener('touchstart', (e) => {
+      const { clientX: x, clientY: y } = e.touches[0];
+      start = e.touches.length === 1 && sheet.dataset.push !== 'out' ? { x, y } : null;
+      last = { x, t: e.timeStamp };
+      far = 0;
+    }, { passive: true });
+    page.addEventListener('touchmove', (e) => {
+      if (!start) return;
+      const { clientX: x, clientY: y } = e.touches[0];
+      if (!far) {
+        if (Math.hypot(x - start.x, y - start.y) < 8) return;
+        if (x - start.x <= Math.abs(y - start.y)) { start = null; return; }
+      }
+      if (e.cancelable) e.preventDefault();
+      speed = (x - last.x) / Math.max(1, e.timeStamp - last.t);
+      last = { x, t: e.timeStamp };
+      far = Math.max(1, x - start.x - 8);
+      sheet.dataset.push = 'drag';
+      sheet.style.setProperty('--swipe', `${far}px`);
+    }, { passive: false });
+    const end = (e) => {
+      if (!start || !far) return;
+      start = null;
+      const flicked = e.timeStamp - last.t < 80 && speed > 0.5 && far > 24;
+      if (e.type === 'touchend' && (far > page.offsetWidth / 3 || flicked)) return close();
+      sheet.dataset.push = 'settle';
+      sheet.style.setProperty('--swipe', '0px');
+    };
+    page.addEventListener('touchend', end);
+    page.addEventListener('touchcancel', end);
+  });
+});
+
 // The save bar is only there when there is something to save.
 all('form:has(.savebar)').forEach((form) => {
   const bar = form.querySelector('.savebar');
