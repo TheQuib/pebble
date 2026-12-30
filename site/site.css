@@ -85,6 +85,9 @@ pre code { font-size: inherit; }
 
 .frame { display: block; width: 100%; margin: 18px 0; border: 1px solid var(--border-control); border-radius: var(--radius-l); background: var(--bg); }
 .frame.phone { width: 390px; max-width: 100%; border-radius: var(--radius-xl); }
+/* site.js makes it smaller where there isn't room. */
+.frame.wide { width: 880px; max-width: none; transform-origin: 0 0; }
+.tall { max-height: 460px; overflow-y: auto; }
 .frame-page { padding: 18px 16px; }
 .pushes { min-height: 100dvh; }
 :is(.push-from, .push-page) { padding: 18px 16px; }

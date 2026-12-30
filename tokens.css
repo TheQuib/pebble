@@ -74,9 +74,22 @@
   /* Behind a logo, which is drawn for a white page. */
   --logo-tile: #ffffff;
 
-  /* The height of a bar fixed to the bottom of a phone, if the app has one.
-     The save bar sits above it. */
+  /* The height of a bar fixed to the bottom of a phone. The save bar sits above
+     it. .bottom-bar sets it; an app with a bar of its own sets it itself. */
   --bottom-bar: 0px;
+
+  /* The sidebar's width, and the height of an icon in it. */
+  --rail: 64px;
+  --rail-icon: 44px;
+}
+
+/* Nothing to point with on a tablet, so the icons have their names under them. */
+@media (hover: none) and (pointer: coarse) {
+  :root { --rail: 84px; --rail-icon: 56px; }
+}
+/* A short window still has to fit every icon. */
+@media (max-height: 640px) {
+  :root { --rail-icon: 38px; }
 }
 
 @media (max-width: 767px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {

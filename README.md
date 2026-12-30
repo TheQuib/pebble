@@ -2,7 +2,7 @@
 
 A shared look for web apps: colors, text, corners and base styles in plain CSS, a helper that keeps any accent color readable, and [the rules](DESIGN.md). It works with any framework.
 
-`npm install`, then `npm run site` to see the rules and every part at http://localhost:5180.
+See the rules and every part at **[quibtech.com/pebble](https://quibtech.com/pebble/)**. To run the site on your computer, use `npm install`, then `npm run site`, and open http://localhost:5180.
 
 ## Install it
 
@@ -56,7 +56,7 @@ To avoid a flash of the wrong theme, put this in the page's `<head>`, with the s
 </script>
 ```
 
-An app with a bar fixed to the bottom of a phone sets `--bottom-bar` to its height, so the save bar sits above it.
+The save bar sits above Pebble's bottom bar on a phone. An app with a bottom bar of its own sets `--bottom-bar` to its height.
 
 ## Use it with coding agents
 

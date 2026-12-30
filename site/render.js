@@ -60,9 +60,10 @@ function helpers(root) {
       return `<div class="example card"><div class="example-view${plain ? ' plain' : ''}">${code}</div>
 <details class="example-code"><summary>Code</summary><div class="code"><button class="copy">Copy</button><pre tabindex="0"><code>${escape(code)}</code></pre></div></details></div>`;
     },
-    /** A page of its own, at the size of a phone or as wide as there is room for. */
-    frame: (name, title, { phone = false, height = 560 } = {}) =>
-      `<iframe class="frame${phone ? ' phone' : ''}" src="${root}frames/${name}/" title="${title}" height="${height}" loading="lazy"></iframe>`,
+    /** A page of its own: as wide as there is room for, at the size of a phone,
+     *  or a computer's window made smaller to fit. */
+    frame: (name, title, { phone = false, wide = false, height = 560 } = {}) =>
+      `<iframe class="frame${phone ? ' phone' : wide ? ' wide' : ''}" src="${root}frames/${name}/" title="${title}" height="${height}" loading="lazy"></iframe>`,
     /** The right way beside the wrong one. */
     compare: (yes, no) => `<div class="compare">${[['ok', 'Do', yes], ['error', 'Don’t', no]].map(([tone, word, [html, why]]) =>
       `<figure class="card"><div class="compare-view">${html}</div><figcaption><span class="status ${tone}">${word}</span> ${why}</figcaption></figure>`).join('')}</div>`,

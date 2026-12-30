@@ -92,6 +92,24 @@ Corners grow with the thing they're on: `--radius-s` for code, `--radius` for co
 - A button says what it does: "Delete form", not "OK".
 - `.icon-btn` only for icons everyone knows, always with an `aria-label`.
 
+## Sidebar and bottom bar
+
+- The sidebar (`.rail`) is a strip of icons that doesn't expand. On a phone it's a bar at the bottom (`.bottom-bar`) with the same places in the same order.
+- Keep it to about five places, because the bottom bar has no room for more. Pages inside a place go in its panel.
+- Pointing at an icon, or reaching it with the keyboard, opens its name beside it (`.rail-name`), or a list of the pages inside it (`.rail-list`).
+- The icon is always a link, and its page leads to everything in its list. A tablet can't point, so nothing is only in a panel. The account picture is the one that opens by a press.
+- Settings and the account go at the foot (`.rail-foot`). On a phone, Settings is in the bar and the account goes in the app's top bar.
+- Put a line between groups in a list. Name them only in a long one.
+- A count (`.badge`) is gray. Use `.warn` for what needs attention soon and `.error` for now. Say what it counts in the link's `aria-label`.
+- On a tablet the names show under the icons, so keep them short.
+
+The styles don't do the rest. When building one:
+
+- Wait about 80ms to open and 120ms to close, so crossing the strip opens nothing and cutting a corner loses nothing.
+- One panel is open at a time. Escape, a click elsewhere or going to a page closes it. If the focus was inside, Escape puts it back on the icon.
+- Open on hover for a mouse only. A tap follows the link.
+- Mark the current place with `aria-current="page"`, on the icon and in its list.
+
 ## Tabs and views
 
 - `.tabs` are the parts of one page. Each is a link, so it can be bookmarked.
