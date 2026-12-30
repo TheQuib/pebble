@@ -56,7 +56,7 @@ To avoid a flash of the wrong theme, put this in the page's `<head>`, with the s
 </script>
 ```
 
-An app with a bar fixed to the bottom of a phone sets `--bottom-bar` to its height, so the save bar sits above it.
+The save bar sits above Pebble's bottom bar on a phone. An app with a bottom bar of its own sets `--bottom-bar` to its height.
 
 ## Use it with coding agents
 

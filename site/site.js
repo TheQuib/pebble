@@ -284,3 +284,53 @@ all('[data-speed]').forEach((button) => button.addEventListener('click', () => {
   mover.animate({ transform: [`translateX(${back ? far : 0}px)`, `translateX(${back ? 0 : far}px)`] },
     { duration, easing: style.getPropertyValue('--ease'), fill: 'forwards' });
 }));
+
+// --- a sidebar ----------------------------------------------------------------------
+
+const railItems = all('.rail-item').map((item) => ({
+  item, icon: item.querySelector('.rail-icon'), panel: item.querySelector('.rail-panel'),
+}));
+let railTimer;
+const showPanel = (item, delay = 0) => {
+  clearTimeout(railTimer);
+  const show = () => railItems.forEach((other) => {
+    other.panel.hidden = other.item !== item;
+    if (other.icon.hasAttribute('aria-expanded')) other.icon.setAttribute('aria-expanded', String(other.item === item));
+  });
+  if (delay) railTimer = setTimeout(show, delay);
+  else show();
+};
+railItems.forEach(({ item, icon, panel }) => {
+  // The account opens by a press, not by pointing at it.
+  if (icon.tagName === 'BUTTON') {
+    icon.addEventListener('click', () => showPanel(panel.hidden ? item : null));
+  } else {
+    item.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showPanel(item, 80); });
+    item.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') showPanel(null, 120); });
+    icon.addEventListener('focus', () => { if (icon.matches(':focus-visible')) showPanel(item); });
+  }
+  item.addEventListener('focusout', (e) => {
+    if (!panel.hidden && e.relatedTarget && !item.contains(e.relatedTarget)) showPanel(null);
+  });
+  // Going somewhere puts it away.
+  item.addEventListener('click', (e) => { if (e.target.closest('a, .rail-list button')) showPanel(null); });
+});
+if (railItems.length) {
+  document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.rail-item')) showPanel(null); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const inside = railItems.find(({ panel }) => panel.contains(document.activeElement));
+    inside?.icon.focus();
+    showPanel(null);
+  });
+}
+
+// A computer's window, made smaller where there isn't room for it.
+all('.frame.wide').forEach((frame) => {
+  const height = Number(frame.height);
+  new ResizeObserver(([entry]) => {
+    const scale = Math.min(1, entry.contentRect.width / 880);
+    frame.style.transform = scale < 1 ? `scale(${scale})` : '';
+    frame.style.marginBottom = scale < 1 ? `${18 - height * (1 - scale)}px` : '';
+  }).observe(frame.parentElement);
+});

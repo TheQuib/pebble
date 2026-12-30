@@ -78,6 +78,88 @@ const table = `<div class="card">
 </table>
 </div>`;
 
+const icon = (paths, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const HOME = '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>';
+const FOLDER = '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>';
+const INBOX = '<path d="M4 13l2.5-8h11L20 13v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h4.5l1.5 2.5h4l1.5-2.5H20"/>';
+const SLIDERS = '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>';
+const PERSON = '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>';
+const LEAVE = '<path d="M10 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4M16 16l4-4-4-4M20 12H10"/>';
+
+const navigation = `<div class="shell">
+  <aside class="rail">
+    <a class="rail-brand" href="#" aria-label="Your app"><svg viewBox="0 0 24 24" width="32" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="7.5" fill="var(--brand)" stroke="var(--brand-line)"/></svg></a>
+    <nav aria-label="Main">
+      <div class="rail-item">
+        <a class="rail-icon" href="#">${icon(HOME)}<span class="rail-label">Home</span></a>
+        <a class="rail-panel rail-name" href="#" tabindex="-1" aria-hidden="true" hidden>Home</a>
+      </div>
+      <div class="rail-item">
+        <a class="rail-icon" href="#" aria-current="page">${icon(FOLDER)}<span class="rail-label">Projects</span></a>
+        <div class="rail-panel" hidden>
+          <div class="rail-list">
+            <div class="rail-title">Projects</div>
+            <div class="rail-group">
+              <a href="#" aria-current="page">Open <span class="count">4</span></a>
+              <a href="#">Mine <span class="count">2</span></a>
+              <a href="#">Finished <span class="count">1</span></a>
+            </div>
+            <div class="rail-group"><a href="#">Archive</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="rail-item">
+        <a class="rail-icon" href="#" aria-label="Inbox, 3 to answer today">${icon(INBOX)}<span class="rail-label">Inbox</span><span class="badge warn">3</span></a>
+        <a class="rail-panel rail-name" href="#" tabindex="-1" aria-hidden="true" hidden>Inbox</a>
+      </div>
+    </nav>
+    <nav class="rail-foot" aria-label="Settings and account">
+      <div class="rail-item">
+        <a class="rail-icon" href="#">${icon(SLIDERS)}<span class="rail-label">Settings</span></a>
+        <div class="rail-panel" hidden>
+          <div class="rail-list">
+            <div class="rail-title">Settings</div>
+            <div class="rail-group">
+              <div class="rail-group-name">Workspace</div>
+              <a href="#">General</a>
+              <a href="#">Look</a>
+            </div>
+            <div class="rail-group">
+              <div class="rail-group-name">People</div>
+              <a href="#">Members</a>
+              <a href="#">Signing in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rail-item">
+        <button class="rail-icon" aria-expanded="false" aria-label="Your account"><span class="avatar" aria-hidden="true">AP</span></button>
+        <div class="rail-panel" hidden>
+          <div class="rail-list">
+            <div class="rail-person"><strong>Ada Park</strong>ada@example.com</div>
+            <div class="rail-group">
+              <a href="#">${icon(PERSON, 18)}Account</a>
+              <button>${icon(LEAVE, 18)}Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="frame-page">
+    <div class="page-head"><h1>Projects</h1><span class="spacer"></span><button class="primary">New project</button></div>
+    ${table.replaceAll('\n', '\n    ')}
+  </main>
+
+  <nav class="bottom-bar" aria-label="Main">
+    <a href="#">${icon(HOME, 22)}<span>Home</span></a>
+    <a href="#" aria-current="page">${icon(FOLDER, 22)}<span>Projects</span></a>
+    <a href="#" aria-label="Inbox, 3 to answer today">${icon(INBOX, 22)}<span>Inbox</span><span class="badge warn">3</span></a>
+    <a href="#">${icon(SLIDERS, 22)}<span>Settings</span></a>
+  </nav>
+</div>`;
+
 const signIn = `<main class="auth-page">
   <div class="auth-panel">
     <div class="auth-brand">
@@ -352,7 +434,23 @@ ${example(`<form>
     <button type="button" class="primary">Save</button>
   </div>
 </form>`)}
-<p>An app with a bar fixed to the bottom of a phone sets <code>--bottom-bar</code> to its height, so the save bar sits above it.</p>`,
+<p>It sits above Pebble's bottom bar on a phone. An app with a bottom bar of its own sets <code>--bottom-bar</code> to its height.</p>`,
+      },
+      {
+        path: 'components/navigation/', title: 'Sidebar and bottom bar',
+        frames: { navigation: { title: 'An app with a sidebar', html: navigation } },
+        body: ({ rules, h2, example, frame, root, escape }) => `${frame('navigation', 'An app with a sidebar', { wide: true, height: 560 })}
+<p>Point at an icon, or press Tab. <a href="${root}frames/navigation/">Open it as a page</a></p>
+${rules('Sidebar and bottom bar')}
+${h2('On a phone')}
+<p>The same page. Only one of the two bars shows.</p>
+${frame('navigation', 'An app with a bottom bar', { phone: true, height: 640 })}
+${h2('Counts')}
+${example(`<span class="badge">4</span>
+<span class="badge warn">3</span>
+<span class="badge error">12</span>`)}
+${h2('Code')}
+<div class="prose"><pre class="tall" tabindex="0"><code>${escape(navigation)}</code></pre></div>`,
       },
       {
         path: 'components/sign-in/', title: 'Signing in',
