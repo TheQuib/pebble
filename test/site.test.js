@@ -33,7 +33,7 @@ test('every class in pebble.css is shown', () => {
   const css = readFileSync(new URL('../pebble.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@import[^;]+;/g, '');
   const used = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));
   // For a moment, another way round, or another tag for the same thing.
-  const known = ['leaving', 'away', 'above', 'wide', 'btn', 'center'];
+  const known = ['leaving', 'away', 'measuring', 'above', 'wide', 'btn', 'center'];
   const missing = [...new Set([...css.matchAll(/\.([a-z][\w-]*)/g)].map((m) => m[1]))].filter((c) => !used.has(c) && !known.includes(c));
   assert.deepEqual(missing, []);
 });
